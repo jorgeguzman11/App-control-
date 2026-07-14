@@ -679,11 +679,16 @@
     </div>
     <div class="tarjeta-info">
       <h3>Contáctanos</h3>
-      <p>📍 Dirección: <em>(agrega aquí la dirección de tu tienda)</em></p>
-      <p>📱 WhatsApp: <em>(agrega tu número, ej. +58 4XX-XXXXXXX)</em></p>
-      <p>✉️ Correo: <em>(agrega tu correo de ventas)</em></p>
-      <p>🕘 Horario: Lunes a Sábado</p>
-      <p style="margin-top:10px"><button class="btn-rojo" onclick="alert('Configura tu número de WhatsApp en el código (busca ALTYCAR_WHATSAPP en index.html) para activar este botón.')">💬 Pedir por WhatsApp</button></p>
+      <p>📍 Dirección: Calle Slimak, San Martín, Caracas — Distrito Capital</p>
+      <p>📱 WhatsApp: <a href="https://wa.me/584149178194" target="_blank" rel="noopener" style="color:var(--rojo);font-weight:700;text-decoration:none">+58 414-917.81.94</a></p>
+      <p>✉️ Correo: <a href="mailto:inv.jj2025@gmail.com" style="color:var(--rojo);font-weight:700;text-decoration:none">inv.jj2025@gmail.com</a></p>
+      <p>🕘 Horario: Lunes a Sábado, 9:30 am – 5:30 pm</p>
+      <p style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+        <a class="btn-rojo" style="text-decoration:none;display:inline-block" target="_blank" rel="noopener"
+           href="https://wa.me/584149178194?text=Hola%20ALTYCAR%2C%20quiero%20consultar%20por%20una%20buj%C3%ADa">Pedir por WhatsApp</a>
+        <a class="btn-mini" style="text-decoration:none;display:inline-flex;align-items:center" target="_blank" rel="noopener"
+           href="https://www.mercadolibre.com.ve/pagina/altycarve">Tienda en MercadoLibre</a>
+      </p>
     </div>
   </div>
 </section>
@@ -699,6 +704,13 @@
     <div>
       <p><b style="color:#fff">Secciones</b><br>
       Buscador por código y vehículo<br>Catálogo de equivalencias<br>Guía de nomenclatura</p>
+    </div>
+    <div>
+      <p><b style="color:#fff">Contacto</b><br>
+      Calle Slimak, San Martín, Caracas<br>
+      <a href="https://wa.me/584149178194" target="_blank" rel="noopener" style="color:#fff;text-decoration:none">WhatsApp: +58 414-917.81.94</a><br>
+      <a href="mailto:inv.jj2025@gmail.com" style="color:#fff;text-decoration:none">inv.jj2025@gmail.com</a><br>
+      <a href="https://www.mercadolibre.com.ve/pagina/altycarve" target="_blank" rel="noopener" style="color:#fff;text-decoration:none">Tienda en MercadoLibre ↗</a></p>
     </div>
   </div>
   <p class="aviso-legal">⚠ Los cruces de referencia, calibraciones y aplicaciones mostrados son <b>orientativos</b> y se publican como apoyo comercial. Antes de instalar, confirme siempre la aplicación en el catálogo oficial del fabricante de la bujía y en el manual del vehículo. NGK, DENSO, Champion y Motorcraft son marcas registradas de sus respectivos propietarios; ALTYCAR no está afiliada a ellas.</p>
@@ -730,8 +742,10 @@
    Datos referenciales orientados al parque automotor de Latinoamérica.
    ===================================================================== */
 
-// Configura aquí tu número de WhatsApp (solo dígitos, con código de país)
-const ALTYCAR_WHATSAPP = ""; // ej: "584121234567"
+// Número de WhatsApp del negocio (solo dígitos, con código de país)
+const ALTYCAR_WHATSAPP = "584149178194";
+const ALTYCAR_ML = "https://www.mercadolibre.com.ve/pagina/altycarve";
+const linkWhatsApp = texto => `https://wa.me/${ALTYCAR_WHATSAPP}?text=${encodeURIComponent(texto)}`;
 
 /* ---------- Base de datos de bujías (referencias cruzadas) ---------- */
 const BUJIAS = [
@@ -918,6 +932,11 @@ function probarCodigo(c){ $("inputCodigo").value = c; buscarPorCodigo(true); }
 /* ---------- render de tarjeta de bujía ---------- */
 function tarjetaBujia(b, marcaResaltada, i=0){
   const apps = vehiculosDeBujia(b.id);
+  const codigosPedido = [
+    b.ngk!=="—" ? "NGK "+b.ngk : null,
+    b.motorcraft ? "Motorcraft "+b.motorcraft : null,
+    b.ngk==="—" && !b.motorcraft && b.denso!=="—" ? "DENSO "+b.denso : null
+  ].filter(Boolean).join(" / ");
   const listaApps = apps.slice(0,4).map(v=>`${v.marca} ${v.modelo} ${v.motor}`).join(" · ");
   const extra = apps.length>4 ? ` <em>y ${apps.length-4} más…</em>` : "";
   const eq = (marca, valor) => `
@@ -940,6 +959,8 @@ function tarjetaBujia(b, marcaResaltada, i=0){
       <span>Grado: <b>${b.grado}</b></span>
     </div>
     ${apps.length?`<div class="aplicaciones"><b>Aplicaciones:</b> ${listaApps}${extra}</div>`:""}
+    <a class="btn-mini" style="text-decoration:none;text-align:center" target="_blank" rel="noopener"
+       href="${linkWhatsApp(`Hola ALTYCAR, quiero consultar por la bujía ${codigosPedido}`)}">Pedir por WhatsApp</a>
   </article>`;
 }
 

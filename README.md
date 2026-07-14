@@ -24,8 +24,8 @@ Funciona en **celulares y computadoras** desde el navegador, y puede **instalars
 
 | Qué cambiar | Dónde |
 |---|---|
-| Número de WhatsApp del negocio | `index.html`, constante `ALTYCAR_WHATSAPP` |
-| Dirección, correo y horario | `index.html`, sección **Nosotros** |
+| Número de WhatsApp del negocio | `index.html`, constante `ALTYCAR_WHATSAPP` (configurado: +58 414-917.81.94) |
+| Dirección, correo, horario y MercadoLibre | `index.html`, sección **Nosotros** y pie de página |
 | Agregar bujías nuevas | `index.html`, arreglo `BUJIAS` |
 | Agregar vehículos nuevos | `index.html`, arreglo `VEHICULOS` |
 | Colores de marca | `index.html`, variables CSS `--rojo`, `--rojo-oscuro`, etc. |
