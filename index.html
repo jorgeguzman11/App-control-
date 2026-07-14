@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="description" content="ALTYCAR — Catálogo de bujías NGK, DENSO y Champion. Busca por código o por vehículo. Equivalencias, grados térmicos y guía de nomenclatura para el mercado automotriz latinoamericano.">
-<meta name="theme-color" content="#C8102E">
+<meta name="theme-color" content="#A32A2D">
 <title>ALTYCAR · Catálogo de Bujías</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -13,19 +13,24 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --rojo:#C8102E;
-    --rojo-oscuro:#9B0A22;
-    --rojo-claro:#FDECEE;
+    /* Paleta tomada del logo ALTYCAR: rojo ladrillo + negro carbón sobre blanco */
+    --rojo:#A32A2D;
+    --rojo-oscuro:#7E1A1E;
+    --rojo-claro:#F8ECEC;
     --blanco:#FFFFFF;
     --gris-fondo:#F6F6F8;
     --gris-borde:#E4E4EA;
-    --tinta:#1B1B22;
+    --tinta:#232329;
     --tinta-suave:#5A5A66;
     --ok:#0E7C42;
     --radio:14px;
     --sombra:0 2px 10px rgba(27,27,34,.07);
     --fuente:'Barlow',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
     --fuente-titulo:'Barlow Condensed','Barlow',system-ui,sans-serif;
+    /* Curvas de easing con carácter (las nativas de CSS son débiles) */
+    --ease-out:cubic-bezier(0.23,1,0.32,1);
+    --ease-in-out:cubic-bezier(0.77,0,0.175,1);
+    interpolate-size:allow-keywords;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -53,14 +58,13 @@
     padding:10px 16px;
   }
   .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--tinta)}
-  .logo-icon{
-    width:42px;height:42px;border-radius:10px;
-    background:var(--rojo);display:grid;place-items:center;flex:none;
-  }
-  .logo-icon svg{width:26px;height:26px}
+  .logo-icon{width:46px;height:46px;display:grid;place-items:center;flex:none}
+  .logo-icon svg{width:46px;height:46px}
   .logo-texto{display:flex;flex-direction:column;line-height:1.05}
-  .logo-nombre{font-family:var(--fuente-titulo);font-weight:800;font-size:1.45rem;letter-spacing:.5px}
-  .logo-nombre em{font-style:normal;color:var(--rojo)}
+  .logo-nombre{
+    font-family:var(--fuente-titulo);font-weight:800;font-style:italic;
+    font-size:1.55rem;letter-spacing:.5px;text-transform:lowercase;color:var(--tinta);
+  }
   .logo-sub{font-size:.68rem;font-weight:600;color:var(--tinta-suave);letter-spacing:1.6px;text-transform:uppercase}
 
   nav{
@@ -75,15 +79,18 @@
     font-weight:600;font-size:.92rem;color:var(--tinta-suave);
     padding:10px 14px 12px;white-space:nowrap;
     border-bottom:3px solid transparent;margin-bottom:-3px;
-    transition:color .15s;
+    transition:color 150ms ease,border-color 150ms ease;
   }
   nav button:hover{color:var(--tinta)}
   nav button.activa{color:var(--rojo);border-bottom-color:var(--rojo)}
 
   main{max-width:1100px;margin:0 auto;padding:20px 16px 70px}
-  section.pantalla{display:none;animation:aparecer .25s ease}
+  section.pantalla{display:none;animation:aparecer 220ms var(--ease-out)}
   section.pantalla.visible{display:block}
   @keyframes aparecer{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @keyframes entrar{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  /* Entrada escalonada: solo en acciones deliberadas (clic), nunca al teclear */
+  .animar .tarjeta,.animar .veh-item{animation:entrar 260ms var(--ease-out) backwards}
 
   /* ---------- Hero ---------- */
   .hero{
@@ -123,11 +130,13 @@
     border-radius:10px;padding:11px 14px;
     font-weight:700;font-size:.95rem;color:var(--tinta-suave);
     display:flex;align-items:center;justify-content:center;gap:8px;
-    transition:all .15s;
+    transition:background-color 150ms ease,border-color 150ms ease,color 150ms ease,transform 160ms var(--ease-out);
   }
+  .modos button:active{transform:scale(0.97)}
   .modos button.activa{
     border-color:var(--rojo);color:var(--rojo);background:var(--rojo-claro);
   }
+  .form-busqueda{animation:entrar 200ms var(--ease-out)}
   .fila-busqueda{display:flex;gap:10px;flex-wrap:wrap}
   .fila-busqueda input[type=search]{
     flex:1;min-width:220px;
@@ -146,9 +155,12 @@
   .btn-rojo{
     background:var(--rojo);color:#fff;border:none;border-radius:10px;
     padding:12px 26px;font-weight:700;font-size:1rem;letter-spacing:.3px;
-    transition:background .15s;
+    transition:background-color 150ms ease,transform 160ms var(--ease-out);
   }
-  .btn-rojo:hover{background:var(--rojo-oscuro)}
+  .btn-rojo:active{transform:scale(0.97)}
+  @media(hover:hover) and (pointer:fine){
+    .btn-rojo:hover{background:var(--rojo-oscuro)}
+  }
   .ayuda-busqueda{margin-top:10px;font-size:.85rem;color:var(--tinta-suave)}
   .ayuda-busqueda code{
     background:var(--gris-fondo);border:1px solid var(--gris-borde);
@@ -163,6 +175,10 @@
     background:var(--blanco);border:1px solid var(--gris-borde);
     border-radius:var(--radio);box-shadow:var(--sombra);
     padding:18px;display:flex;flex-direction:column;gap:12px;
+    transition:transform 200ms var(--ease-out),box-shadow 200ms ease;
+  }
+  @media(hover:hover) and (pointer:fine){
+    .tarjeta:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(27,27,34,.10)}
   }
   .tarjeta-cab{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
   .tarjeta h3{
@@ -180,10 +196,10 @@
   .equivalencias{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
   .equiv{
     background:var(--gris-fondo);border:1px solid var(--gris-borde);
-    border-radius:10px;padding:8px 10px;text-align:center;
+    border-radius:10px;padding:8px 4px;text-align:center;
   }
   .equiv b{display:block;font-size:.66rem;letter-spacing:1.2px;color:var(--tinta-suave);text-transform:uppercase}
-  .equiv span{font-weight:700;font-size:clamp(.72rem,2.6vw,.9rem);word-break:break-word}
+  .equiv span{font-weight:700;font-size:.8rem;letter-spacing:0;word-break:break-word}
   .equiv.resaltada{border-color:var(--rojo);background:var(--rojo-claro)}
   .equiv.resaltada span{color:var(--rojo)}
   .specs{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;color:var(--tinta-suave)}
@@ -216,15 +232,21 @@
   .btn-mini{
     background:#fff;border:2px solid var(--rojo);color:var(--rojo);
     border-radius:8px;padding:7px 14px;font-weight:700;font-size:.82rem;
+    transition:background-color 150ms ease,color 150ms ease,transform 160ms var(--ease-out);
   }
-  .btn-mini:hover{background:var(--rojo);color:#fff}
+  .btn-mini:active{transform:scale(0.96)}
+  @media(hover:hover) and (pointer:fine){
+    .btn-mini:hover{background:var(--rojo);color:#fff}
+  }
 
   /* ---------- Filtros catálogo ---------- */
   .filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
   .filtros button{
     border:2px solid var(--gris-borde);background:#fff;border-radius:99px;
     padding:7px 18px;font-weight:700;font-size:.86rem;color:var(--tinta-suave);
+    transition:background-color 150ms ease,border-color 150ms ease,color 150ms ease,transform 160ms var(--ease-out);
   }
+  .filtros button:active{transform:scale(0.95)}
   .filtros button.activa{border-color:var(--rojo);color:var(--rojo);background:var(--rojo-claro)}
 
   /* ---------- Guía ---------- */
@@ -251,9 +273,15 @@
   }
   details.acordeon summary::after{
     content:"+";margin-left:auto;font-size:1.5rem;font-weight:400;color:var(--rojo);
-    transition:transform .2s;
+    transition:transform 200ms var(--ease-out);
   }
   details.acordeon[open] summary::after{transform:rotate(45deg)}
+  /* Apertura animada del acordeón (mejora progresiva: Chrome 131+) */
+  details.acordeon::details-content{
+    block-size:0;overflow:hidden;
+    transition:block-size 260ms var(--ease-out),content-visibility 260ms allow-discrete;
+  }
+  details.acordeon[open]::details-content{block-size:auto}
   .acordeon-cuerpo{padding:0 20px 20px;color:#333;font-size:.95rem}
   .acordeon-cuerpo p{margin-bottom:10px}
   .acordeon-cuerpo ul{margin:0 0 10px 20px}
@@ -309,8 +337,7 @@
     padding:30px 16px 90px;font-size:.86rem;
   }
   .footer-inner{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
-  footer strong{color:#fff;font-family:var(--fuente-titulo);font-size:1.2rem;letter-spacing:.6px}
-  footer strong em{font-style:normal;color:var(--rojo)}
+  footer strong{color:#fff;font-family:var(--fuente-titulo);font-style:italic;font-size:1.3rem;letter-spacing:.6px;text-transform:lowercase}
   .aviso-legal{max-width:1100px;margin:18px auto 0;font-size:.78rem;opacity:.75;border-top:1px solid #35353F;padding-top:14px}
 
   /* barra inferior móvil */
@@ -325,7 +352,9 @@
     background:none;border:none;color:var(--tinta-suave);
     display:flex;flex-direction:column;align-items:center;gap:2px;
     font-size:.64rem;font-weight:700;padding:4px 10px;letter-spacing:.3px;
+    transition:color 150ms ease,transform 160ms var(--ease-out);
   }
+  .nav-movil button:active{transform:scale(0.94)}
   .nav-movil button svg{width:22px;height:22px}
   .nav-movil button.activa{color:var(--rojo)}
   @media(max-width:640px){
@@ -335,6 +364,15 @@
     footer{padding-bottom:110px}
     .equivalencias{grid-template-columns:repeat(3,1fr)}
   }
+
+  /* Movimiento reducido: se conservan los fundidos, se elimina el desplazamiento */
+  @media(prefers-reduced-motion:reduce){
+    section.pantalla{animation:aparecer 150ms ease}
+    .animar .tarjeta,.animar .veh-item,.form-busqueda{animation:none}
+    @keyframes aparecer{from{opacity:0}to{opacity:1}}
+    .tarjeta,details.acordeon::details-content{transition:none}
+    html{scroll-behavior:auto}
+  }
 </style>
 </head>
 <body>
@@ -343,13 +381,20 @@
   <div class="header-inner">
     <a class="logo" href="#" onclick="irA('buscador');return false">
       <span class="logo-icon" aria-hidden="true">
-        <!-- ícono bujía -->
-        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M9 2h6M10 2v3h4V2M9 5h6v4l-1.5 1.5h-3L9 9V5zM8.5 10.5h7M9.5 12.5h5M12 12.5V17M10 17h4l-1 3h-2l-1-3z"/>
+        <!-- Marca ALTYCAR: anillo rojo con bujía en diagonal -->
+        <svg viewBox="0 0 48 48">
+          <circle cx="24" cy="24" r="17.5" fill="none" stroke="var(--rojo)" stroke-width="5"/>
+          <g transform="rotate(22 24 24)" fill="none" stroke="var(--tinta)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M24 4.5v4"/>
+            <path d="M19.5 8.5h9v6.5h-9z"/>
+            <path d="M21.5 15v8h5v-8"/>
+            <path d="M24 23v9"/>
+          </g>
+          <path d="M27.9 34.2l2.4 3.4-.3 4.1-2.4-3.4z" fill="var(--rojo)" transform="rotate(4 24 24)"/>
         </svg>
       </span>
       <span class="logo-texto">
-        <span class="logo-nombre">ALTY<em>CAR</em></span>
+        <span class="logo-nombre">altycar</span>
         <span class="logo-sub">Catálogo de bujías</span>
       </span>
     </a>
@@ -379,10 +424,10 @@
     </div>
 
     <!-- búsqueda por código -->
-    <div id="formCodigo">
+    <div id="formCodigo" class="form-busqueda">
       <div class="fila-busqueda">
-        <input type="search" id="inputCodigo" placeholder="Ej: BKR6E-11, K20PR-U11, RC12YC…" autocomplete="off" oninput="buscarPorCodigo()" onkeydown="if(event.key==='Enter')buscarPorCodigo()">
-        <button class="btn-rojo" onclick="buscarPorCodigo()">Buscar</button>
+        <input type="search" id="inputCodigo" placeholder="Ej: BKR6E-11, K20PR-U11, RC12YC…" autocomplete="off" oninput="buscarPorCodigo()" onkeydown="if(event.key==='Enter')buscarPorCodigo(true)">
+        <button class="btn-rojo" onclick="buscarPorCodigo(true)">Buscar</button>
       </div>
       <p class="ayuda-busqueda">
         Escribe el código de cualquier marca (con o sin guiones). Prueba:
@@ -394,12 +439,12 @@
     </div>
 
     <!-- búsqueda por vehículo -->
-    <div id="formVehiculo" style="display:none">
+    <div id="formVehiculo" class="form-busqueda" style="display:none">
       <div class="fila-busqueda">
-        <select id="selMarca" onchange="cargarModelos();buscarPorVehiculo()">
+        <select id="selMarca" onchange="cargarModelos();buscarPorVehiculo(true)">
           <option value="">Todas las marcas</option>
         </select>
-        <select id="selModelo" onchange="buscarPorVehiculo()">
+        <select id="selModelo" onchange="buscarPorVehiculo(true)">
           <option value="">Todos los modelos</option>
         </select>
         <input type="search" id="inputVehiculo" placeholder="Ej: Corolla, Hilux 2.7, Aveo…" autocomplete="off" oninput="buscarPorVehiculo()">
@@ -616,7 +661,7 @@
 <footer>
   <div class="footer-inner">
     <div>
-      <strong>ALTY<em>CAR</em></strong>
+      <strong>altycar</strong>
       <p>Catálogo público de aplicación de bujías<br>NGK · DENSO · Champion</p>
     </div>
     <div>
@@ -801,12 +846,17 @@ const normalizar = s => (s||"").toUpperCase().replace(/[\s\-–_.]/g,"");
 const bujiaPorId = id => BUJIAS.find(b=>b.id===id);
 const vehiculosDeBujia = id => VEHICULOS.filter(v=>v.bujia===id);
 
+const prefiereMenosMovimiento = matchMedia("(prefers-reduced-motion: reduce)");
+const scrollArriba = () => window.scrollTo({top:0, behavior: prefiereMenosMovimiento.matches ? "auto" : "smooth"});
+// Retraso escalonado por tarjeta (35 ms entre ítems, tope en el 10.º)
+const retraso = i => ` style="animation-delay:${Math.min(i,10)*35}ms"`;
+
 /* ---------- navegación ---------- */
 function irA(pantalla){
   document.querySelectorAll("section.pantalla").forEach(s=>s.classList.toggle("visible", s.id===pantalla));
   document.querySelectorAll("#navPrincipal button, #navMovil button").forEach(b=>
     b.classList.toggle("activa", b.dataset.pantalla===pantalla));
-  window.scrollTo({top:0, behavior:"smooth"});
+  scrollArriba();
 }
 
 /* ---------- modos de búsqueda ---------- */
@@ -816,13 +866,13 @@ function cambiarModo(modo){
   $("formCodigo").style.display = modo==="codigo" ? "" : "none";
   $("formVehiculo").style.display = modo==="vehiculo" ? "" : "none";
   $("resultados").innerHTML = "";
-  if(modo==="vehiculo") buscarPorVehiculo();
+  if(modo==="vehiculo") buscarPorVehiculo(true);
 }
 
-function probarCodigo(c){ $("inputCodigo").value = c; buscarPorCodigo(); }
+function probarCodigo(c){ $("inputCodigo").value = c; buscarPorCodigo(true); }
 
 /* ---------- render de tarjeta de bujía ---------- */
-function tarjetaBujia(b, marcaResaltada){
+function tarjetaBujia(b, marcaResaltada, i=0){
   const apps = vehiculosDeBujia(b.id);
   const listaApps = apps.slice(0,4).map(v=>`${v.marca} ${v.modelo} ${v.motor}`).join(" · ");
   const extra = apps.length>4 ? ` <em>y ${apps.length-4} más…</em>` : "";
@@ -831,7 +881,7 @@ function tarjetaBujia(b, marcaResaltada){
       <b>${marca}</b><span>${valor||"—"}</span>
     </div>`;
   return `
-  <article class="tarjeta" data-tipo="${b.tipo}">
+  <article class="tarjeta" data-tipo="${b.tipo}"${retraso(i)}>
     <div class="tarjeta-cab">
       <h3>${b.ngk!=="—"?b.ngk:b.denso}<small>${b.desc}</small></h3>
       <span class="chip ${b.tipo}">${TIPO_NOMBRE[b.tipo]}</span>
@@ -850,9 +900,10 @@ function tarjetaBujia(b, marcaResaltada){
 }
 
 /* ---------- búsqueda por código ---------- */
-function buscarPorCodigo(){
+function buscarPorCodigo(anim=false){
   const q = normalizar($("inputCodigo").value);
   const cont = $("resultados");
+  cont.classList.toggle("animar", anim);
   if(q.length < 2){ cont.innerHTML = ""; return; }
   const hallados = [];
   for(const b of BUJIAS){
@@ -870,7 +921,7 @@ function buscarPorCodigo(){
     return;
   }
   cont.innerHTML = `<p class="contador">${hallados.length} resultado(s) — se muestran las equivalencias en las tres marcas</p>
-    <div class="grid">${hallados.map(h=>tarjetaBujia(h.b, h.marca)).join("")}</div>`;
+    <div class="grid">${hallados.map((h,i)=>tarjetaBujia(h.b, h.marca, anim?i:0)).join("")}</div>`;
 }
 
 /* ---------- búsqueda por vehículo ---------- */
@@ -887,7 +938,7 @@ function cargarModelos(){
   $("selModelo").innerHTML = `<option value="">Todos los modelos</option>` +
     modelos.map(m=>`<option>${m}</option>`).join("");
 }
-function buscarPorVehiculo(){
+function buscarPorVehiculo(anim=false){
   const marca = $("selMarca").value;
   const modelo = $("selModelo").value;
   const q = normalizar($("inputVehiculo").value);
@@ -897,6 +948,7 @@ function buscarPorVehiculo(){
     (!q || normalizar(v.marca+v.modelo+v.motor+v.anos).includes(q))
   );
   const cont = $("resultados");
+  cont.classList.toggle("animar", anim);
   if(!lista.length){
     cont.innerHTML = `<div class="sin-resultados">
       <strong>Sin coincidencias</strong>
@@ -905,9 +957,9 @@ function buscarPorVehiculo(){
     return;
   }
   cont.innerHTML = `<p class="contador">${lista.length} aplicación(es) encontrada(s)</p>` +
-    lista.map(v=>{
+    lista.map((v,i)=>{
       const b = bujiaPorId(v.bujia);
-      return `<div class="veh-item">
+      return `<div class="veh-item"${retraso(anim?i:0)}>
         <div class="veh-info">
           <h3>${v.marca} ${v.modelo}</h3>
           <p>${v.anos} · Motor ${v.motor} · Requiere <b>${v.cant}</b> bujía(s) · Gap ${b.gap}</p>
@@ -923,15 +975,19 @@ function buscarPorVehiculo(){
 }
 function verFicha(id){
   const b = bujiaPorId(id);
-  $("resultados").innerHTML = `<p class="contador">Ficha técnica</p><div class="grid">${tarjetaBujia(b)}</div>
-    <p style="margin-top:12px"><button class="btn-mini" onclick="buscarPorVehiculo()">← Volver a resultados</button></p>`;
-  window.scrollTo({top:0, behavior:"smooth"});
+  const cont = $("resultados");
+  cont.classList.add("animar");
+  cont.innerHTML = `<p class="contador">Ficha técnica</p><div class="grid">${tarjetaBujia(b)}</div>
+    <p style="margin-top:12px"><button class="btn-mini" onclick="buscarPorVehiculo(true)">← Volver a resultados</button></p>`;
+  scrollArriba();
 }
 
 /* ---------- catálogo ---------- */
 function pintarCatalogo(filtro="todos"){
   const lista = BUJIAS.filter(b=>filtro==="todos"||b.tipo===filtro);
-  $("gridCatalogo").innerHTML = lista.map(b=>tarjetaBujia(b)).join("");
+  const grid = $("gridCatalogo");
+  grid.classList.add("animar");
+  grid.innerHTML = lista.map((b,i)=>tarjetaBujia(b,null,i)).join("");
 }
 function filtrarCatalogo(f, btn){
   document.querySelectorAll("#filtrosCatalogo button").forEach(b=>b.classList.remove("activa"));
