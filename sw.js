@@ -1,5 +1,5 @@
 /* ALTYCAR · Service worker: permite usar el catálogo sin conexión */
-const CACHE = "altycar-v2";
+const CACHE = "altycar-v3";
 const ARCHIVOS = ["./", "./index.html", "./manifest.json", "./icon.svg"];
 
 self.addEventListener("install", e => {

@@ -1,17 +1,17 @@
 # ALTYCAR · Catálogo de Bujías 🔴⚪
 
-Aplicación web pública de **catálogo de aplicación de bujías** para el negocio de repuestos **ALTYCAR**, orientada al mercado automotriz de **Latinoamérica**.
+Aplicación web pública de **catálogo de aplicación de bujías** (NGK, DENSO, Champion y Motorcraft) para el negocio de repuestos **ALTYCAR**, orientada al mercado automotriz de **Latinoamérica**.
 
 Funciona en **celulares y computadoras** desde el navegador, y puede **instalarse como app** (PWA) con uso sin conexión.
 
 ## ✨ Funciones
 
-- 🔎 **Búsqueda por código** — escribe cualquier referencia NGK, DENSO o Champion (con o sin guiones) y obtén la equivalencia en las tres marcas.
+- 🔎 **Búsqueda por código** — escribe cualquier referencia NGK, DENSO, Champion o Motorcraft (con o sin guiones) y obtén la equivalencia en todas las marcas.
 - 🚗 **Búsqueda por vehículo** — filtra por marca y modelo o escribe libremente (modelo, motor, año), al estilo del buscador avanzado de DENSO.
 - 📖 **Catálogo de referencias cruzadas** — fichas con gap, rosca, hexágono, grado térmico y aplicaciones, filtrables por material (cobre, platino, iridio) y motos.
-- 🎓 **Guía técnica de nomenclatura** — explica el grado térmico (rango de calor), cómo leer los códigos NGK / DENSO / Champion, la resistencia interna ("R"), materiales, calibración (gap), torque y diagnóstico por color del electrodo.
+- 🎓 **Guía técnica de nomenclatura** — explica el grado térmico (rango de calor), cómo leer los códigos NGK / DENSO / Champion / Motorcraft (incluye los números de servicio SP de Ford), la resistencia interna ("R"), materiales, calibración (gap), torque y diagnóstico por color del electrodo.
 - 📱 **PWA instalable** — icono propio, pantalla completa y funcionamiento sin internet gracias al service worker.
-- 🎨 Tipografía moderna (Barlow / Barlow Condensed) y paleta **blanco y rojo**.
+- 🎨 Tipografía suave y redondeada (Nunito / Nunito Sans), detalles minimalistas y paleta **blanco y rojo** tomada del logo oficial de ALTYCAR.
 
 ## 🚀 Cómo publicarla gratis (GitHub Pages)
 
@@ -40,4 +40,4 @@ y, si la bujía no existe todavía, su ficha en `BUJIAS`.
 
 ## ⚠ Aviso
 
-Los cruces de referencia, calibraciones y aplicaciones son **orientativos** y se publican como apoyo comercial. Antes de instalar, confirme siempre en el catálogo oficial del fabricante de la bujía y el manual del vehículo. NGK, DENSO y Champion son marcas registradas de sus respectivos propietarios.
+Los cruces de referencia, calibraciones y aplicaciones son **orientativos** y se publican como apoyo comercial. Antes de instalar, confirme siempre en el catálogo oficial del fabricante de la bujía y el manual del vehículo (para Motorcraft: [ford.com → Motorcraft](https://www.ford.com/support/category/motorcraft/)). NGK, DENSO, Champion y Motorcraft son marcas registradas de sus respectivos propietarios.

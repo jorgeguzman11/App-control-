@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="description" content="ALTYCAR — Catálogo de bujías NGK, DENSO y Champion. Busca por código o por vehículo. Equivalencias, grados térmicos y guía de nomenclatura para el mercado automotriz latinoamericano.">
+<meta name="description" content="ALTYCAR — Catálogo de bujías NGK, DENSO, Champion y Motorcraft. Busca por código o por vehículo. Equivalencias, grados térmicos y guía de nomenclatura para el mercado automotriz latinoamericano.">
 <meta name="theme-color" content="#A32A2D">
 <title>ALTYCAR · Catálogo de Bujías</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Nunito:ital,wght@0,600;0,700;0,800;0,900;1,900&display=swap" rel="stylesheet">
 <style>
   :root{
     /* Paleta tomada del logo ALTYCAR: rojo ladrillo + negro carbón sobre blanco */
@@ -23,10 +23,10 @@
     --tinta:#232329;
     --tinta-suave:#5A5A66;
     --ok:#0E7C42;
-    --radio:14px;
-    --sombra:0 2px 10px rgba(27,27,34,.07);
-    --fuente:'Barlow',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-    --fuente-titulo:'Barlow Condensed','Barlow',system-ui,sans-serif;
+    --radio:16px;
+    --sombra:0 1px 2px rgba(27,27,34,.04),0 6px 20px rgba(27,27,34,.05);
+    --fuente:'Nunito Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    --fuente-titulo:'Nunito','Nunito Sans',system-ui,sans-serif;
     /* Curvas de easing con carácter (las nativas de CSS son débiles) */
     --ease-out:cubic-bezier(0.23,1,0.32,1);
     --ease-in-out:cubic-bezier(0.77,0,0.175,1);
@@ -49,7 +49,7 @@
   header{
     position:sticky;top:0;z-index:50;
     background:var(--blanco);
-    border-bottom:3px solid var(--rojo);
+    border-bottom:2px solid var(--rojo);
     box-shadow:var(--sombra);
   }
   .header-inner{
@@ -62,8 +62,8 @@
   .logo-icon svg{width:46px;height:46px}
   .logo-texto{display:flex;flex-direction:column;line-height:1.05}
   .logo-nombre{
-    font-family:var(--fuente-titulo);font-weight:800;font-style:italic;
-    font-size:1.55rem;letter-spacing:.5px;text-transform:lowercase;color:var(--tinta);
+    font-family:var(--fuente-titulo);font-weight:900;font-style:italic;
+    font-size:1.4rem;letter-spacing:.3px;text-transform:lowercase;color:var(--tinta);
   }
   .logo-sub{font-size:.68rem;font-weight:600;color:var(--tinta-suave);letter-spacing:1.6px;text-transform:uppercase}
 
@@ -106,7 +106,7 @@
   }
   .hero h1{
     font-family:var(--fuente-titulo);font-weight:800;
-    font-size:clamp(1.7rem,5vw,2.6rem);line-height:1.1;letter-spacing:.5px;
+    font-size:clamp(1.5rem,4.5vw,2.3rem);line-height:1.15;letter-spacing:.2px;
   }
   .hero p{margin-top:8px;max-width:560px;font-size:1rem;opacity:.95}
   .hero .marcas{
@@ -182,7 +182,7 @@
   }
   .tarjeta-cab{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
   .tarjeta h3{
-    font-family:var(--fuente-titulo);font-size:1.35rem;font-weight:800;letter-spacing:.4px;line-height:1.1;
+    font-family:var(--fuente-titulo);font-size:1.15rem;font-weight:800;letter-spacing:.2px;line-height:1.15;
   }
   .tarjeta h3 small{display:block;font-family:var(--fuente);font-size:.78rem;font-weight:600;color:var(--tinta-suave);letter-spacing:.4px;margin-top:3px}
   .chip{
@@ -193,13 +193,13 @@
   .chip.platino{background:#EEF2F7;color:#44566B;border:1px solid #CCD6E2}
   .chip.iridio{background:var(--rojo-claro);color:var(--rojo);border:1px solid #F2B8C1}
   .chip.moto{background:#E8F5EE;color:var(--ok);border:1px solid #BCE0CC}
-  .equivalencias{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .equivalencias{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
   .equiv{
     background:var(--gris-fondo);border:1px solid var(--gris-borde);
     border-radius:10px;padding:8px 4px;text-align:center;
   }
   .equiv b{display:block;font-size:.66rem;letter-spacing:1.2px;color:var(--tinta-suave);text-transform:uppercase}
-  .equiv span{font-weight:700;font-size:.8rem;letter-spacing:0;word-break:break-word}
+  .equiv span{font-weight:700;font-size:.88rem;letter-spacing:0;word-break:break-word}
   .equiv.resaltada{border-color:var(--rojo);background:var(--rojo-claro)}
   .equiv.resaltada span{color:var(--rojo)}
   .specs{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;color:var(--tinta-suave)}
@@ -221,7 +221,7 @@
     box-shadow:var(--sombra);padding:16px 18px;margin-bottom:12px;
     display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
   }
-  .veh-info h3{font-family:var(--fuente-titulo);font-size:1.25rem;font-weight:800;letter-spacing:.4px}
+  .veh-info h3{font-family:var(--fuente-titulo);font-size:1.1rem;font-weight:800;letter-spacing:.2px}
   .veh-info p{font-size:.86rem;color:var(--tinta-suave);font-weight:500}
   .veh-plug{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
   .veh-plug .cod{
@@ -251,10 +251,10 @@
 
   /* ---------- Guía ---------- */
   .seccion-titulo{
-    font-family:var(--fuente-titulo);font-weight:800;font-size:1.7rem;letter-spacing:.5px;
+    font-family:var(--fuente-titulo);font-weight:800;font-size:1.45rem;letter-spacing:.2px;
     margin:8px 2px 4px;display:flex;align-items:center;gap:10px;
   }
-  .seccion-titulo::before{content:"";width:6px;height:26px;background:var(--rojo);border-radius:3px}
+  .seccion-titulo::before{content:"";width:4px;height:20px;background:var(--rojo);border-radius:2px}
   .seccion-sub{color:var(--tinta-suave);margin:0 2px 18px;font-size:.95rem}
   details.acordeon{
     background:var(--blanco);border:1px solid var(--gris-borde);border-radius:var(--radio);
@@ -304,8 +304,8 @@
   }
   .codigo-desglosado span{
     background:var(--rojo-claro);border:1.5px solid var(--rojo);color:var(--rojo);
-    font-family:var(--fuente-titulo);font-weight:800;font-size:1.5rem;
-    width:46px;height:46px;display:grid;place-items:center;border-radius:10px;
+    font-family:var(--fuente-titulo);font-weight:800;font-size:1.1rem;
+    min-width:44px;height:44px;padding:0 8px;display:grid;place-items:center;border-radius:10px;
   }
   .nota{
     background:var(--rojo-claro);border-left:4px solid var(--rojo);
@@ -362,7 +362,6 @@
     nav{display:none}
     main{padding-bottom:20px}
     footer{padding-bottom:110px}
-    .equivalencias{grid-template-columns:repeat(3,1fr)}
   }
 
   /* Movimiento reducido: se conservan los fundidos, se elimina el desplazamiento */
@@ -400,10 +399,10 @@
     </a>
   </div>
   <nav id="navPrincipal">
-    <button data-pantalla="buscador" class="activa" onclick="irA('buscador')">🔎 Buscador</button>
-    <button data-pantalla="catalogo" onclick="irA('catalogo')">📖 Catálogo</button>
-    <button data-pantalla="guia" onclick="irA('guia')">🎓 Guía de bujías</button>
-    <button data-pantalla="nosotros" onclick="irA('nosotros')">🏪 Nosotros</button>
+    <button data-pantalla="buscador" class="activa" onclick="irA('buscador')">Buscador</button>
+    <button data-pantalla="catalogo" onclick="irA('catalogo')">Catálogo</button>
+    <button data-pantalla="guia" onclick="irA('guia')">Guía de bujías</button>
+    <button data-pantalla="nosotros" onclick="irA('nosotros')">Nosotros</button>
   </nav>
 </header>
 
@@ -414,13 +413,13 @@
   <div class="hero">
     <h1>Encuentra la bujía exacta para tu vehículo</h1>
     <p>Consulta equivalencias entre las principales marcas del mercado latinoamericano y verifica la aplicación correcta por código o por vehículo.</p>
-    <div class="marcas"><span>NGK</span><span>DENSO</span><span>CHAMPION</span></div>
+    <div class="marcas"><span>NGK</span><span>DENSO</span><span>CHAMPION</span><span>MOTORCRAFT</span></div>
   </div>
 
   <div class="panel">
     <div class="modos">
-      <button id="modoCodigo" class="activa" onclick="cambiarModo('codigo')">🔧 Buscar por código</button>
-      <button id="modoVehiculo" onclick="cambiarModo('vehiculo')">🚗 Buscar por vehículo</button>
+      <button id="modoCodigo" class="activa" onclick="cambiarModo('codigo')">Buscar por código</button>
+      <button id="modoVehiculo" onclick="cambiarModo('vehiculo')">Buscar por vehículo</button>
     </div>
 
     <!-- búsqueda por código -->
@@ -434,7 +433,7 @@
         <code onclick="probarCodigo('BKR6E-11')">BKR6E-11</code>
         <code onclick="probarCodigo('K16PR-U11')">K16PR-U11</code>
         <code onclick="probarCodigo('RC12YC')">RC12YC</code>
-        <code onclick="probarCodigo('SC20HR11')">SC20HR11</code>
+        <code onclick="probarCodigo('SP-479')">SP-479</code>
       </p>
     </div>
 
@@ -459,7 +458,7 @@
 <!-- ============ PANTALLA: CATÁLOGO ============ -->
 <section id="catalogo" class="pantalla">
   <h2 class="seccion-titulo">Catálogo de referencias cruzadas</h2>
-  <p class="seccion-sub">Equivalencias entre NGK, DENSO y Champion con sus especificaciones técnicas y aplicaciones más comunes en Latinoamérica.</p>
+  <p class="seccion-sub">Equivalencias entre NGK, DENSO, Champion y Motorcraft con sus especificaciones técnicas y aplicaciones más comunes en Latinoamérica.</p>
   <div class="filtros" id="filtrosCatalogo">
     <button class="activa" data-f="todos" onclick="filtrarCatalogo('todos',this)">Todas</button>
     <button data-f="cobre" onclick="filtrarCatalogo('cobre',this)">Cobre / Níquel</button>
@@ -484,11 +483,11 @@
         <li><b>Bujía fría:</b> disipa el calor rápidamente. Necesaria en motores de alta compresión, turbo, GNV/GLP o uso exigente (carga pesada, carretera, competencia), porque evita el <b>preencendido</b> y la <b>detonación</b> (por encima de ~850&nbsp;°C la punta puede encender la mezcla antes de tiempo).</li>
       </ul>
       <div class="escala-termica" aria-label="Escala de grado térmico">
-        <div style="background:#E4572E">CALIENTE<small>NGK 2–4 · DENSO 9–14<br>uso urbano ligero</small></div>
+        <div style="background:#B85C38">CALIENTE<small>NGK 2–4 · DENSO 9–14<br>uso urbano ligero</small></div>
         <div style="background:#C8102E">MEDIA<small>NGK 5–7 · DENSO 16–22<br>la mayoría de autos de calle</small></div>
         <div style="background:#5A5A66">FRÍA<small>NGK 8–12 · DENSO 24–35<br>turbo · GNV · competencia</small></div>
       </div>
-      <div class="nota"><b>¡Ojo!</b> Las escalas van en sentidos opuestos según la marca: en <b>NGK y DENSO</b> un número <b>mayor = más fría</b>; en <b>Champion</b> un número <b>mayor = más caliente</b>. Por eso una NGK "6" equivale aprox. a una DENSO "20" y a una Champion "9".</div>
+      <div class="nota"><b>¡Ojo!</b> Las escalas van en sentidos opuestos según la marca: en <b>NGK y DENSO</b> un número <b>mayor = más fría</b>; en <b>Champion y Motorcraft</b> un número <b>mayor = más caliente</b>. Por eso una NGK "6" equivale aprox. a una DENSO "20" y a una Champion "9".</div>
       <h4>Tabla comparativa de grados térmicos</h4>
       <div class="tabla-scroll"><table>
         <tr><th>NGK</th><th>DENSO</th><th>Champion</th><th>Aplicación típica</th></tr>
@@ -567,7 +566,39 @@
   </details>
 
   <details class="acordeon">
-    <summary><span class="num">5</span> Materiales: cobre vs. platino vs. iridio</summary>
+    <summary><span class="num">5</span> Cómo leer un código MOTORCRAFT (Ford)</summary>
+    <div class="acordeon-cuerpo">
+      <p><b>Motorcraft</b> es la marca de repuestos originales de Ford Motor Company desde 1972: sus bujías son el equipo original de Ford, Lincoln y Mercury. A diferencia de las otras marcas, maneja <b>dos códigos a la vez</b>:</p>
+      <ul>
+        <li><b>Número de servicio "SP":</b> el que se pide en el mostrador y aparece grande en la caja (ej. <b>SP-479</b>).</li>
+        <li><b>Código de ingeniería:</b> describe la construcción de la bujía (ej. <b>AGSF-22WM</b>). Ambos identifican la misma pieza.</li>
+      </ul>
+      <p>Ejemplo del código de ingeniería más común en la región: <b>AGSF-32-C</b></p>
+      <div class="codigo-desglosado"><span>A</span><span>G</span><span>S</span><span>F</span><span>32</span><span>C</span></div>
+      <div class="tabla-scroll"><table>
+        <tr><th>Posición</th><th>Valor</th><th>Significado</th></tr>
+        <tr><td><b>A</b></td><td>Diámetro de rosca</td><td>14&nbsp;mm</td></tr>
+        <tr><td><b>G</b></td><td>Asiento / hexágono</td><td>Asiento cónico con hexágono 16&nbsp;mm (W = hexágono 20.6&nbsp;mm)</td></tr>
+        <tr><td><b>S</b></td><td>Aislador</td><td>Punta de aislador proyectada</td></tr>
+        <tr><td><b>F</b></td><td>Serie</td><td>Construcción de la familia Ford (resistor incluido)</td></tr>
+        <tr><td><b>32</b></td><td>Grado térmico</td><td>Como en Champion: mayor número = <b>más caliente</b></td></tr>
+        <tr><td><b>C</b></td><td>Electrodo</td><td>Núcleo de cobre (P = platino, PM/PP = platino mejorado/doble, WM y EE = variantes de electrodo)</td></tr>
+      </table></div>
+      <h4>Números de servicio SP frecuentes en LATAM</h4>
+      <div class="tabla-scroll"><table>
+        <tr><th>SP / código</th><th>Tipo</th><th>Aplicación típica</th></tr>
+        <tr><td><b>AGSF32C</b></td><td>Cobre</td><td>Fiesta Power/Move, Ka, EcoSport 1.6 Rocam</td></tr>
+        <tr><td><b>AGSF32PM</b></td><td>Platino</td><td>Explorer 4.0 V6 SOHC</td></tr>
+        <tr><td><b>SP-479</b> (AGSF-22WM)</td><td>Platino</td><td>F-150 / F-250 / Expedition 4.6 y 5.4 Triton 2V</td></tr>
+        <tr><td><b>SP-546</b> (PZT-14F)</td><td>Platino</td><td>F-150 FX4 / Lobo 5.4 Triton 3V</td></tr>
+        <tr><td><b>SP-520</b> (CYFS-12Y-T)</td><td>Platino fino</td><td>Fusion / Escape 2.5 Duratec</td></tr>
+      </table></div>
+      <div class="nota"><b>Consejos Ford:</b> los V8 Triton usan calibraciones anchas (1.3–1.5&nbsp;mm) por su encendido DIS — nunca reduzca el gap "a ojo". En el 5.4 3V (SP-546), extraiga las bujías con el motor tibio y con el procedimiento oficial: son propensas a partirse dentro de la culata. Para aplicaciones exactas por VIN consulte el catálogo oficial Motorcraft en ford.com.</div>
+    </div>
+  </details>
+
+  <details class="acordeon">
+    <summary><span class="num">6</span> Materiales: cobre vs. platino vs. iridio</summary>
     <div class="acordeon-cuerpo">
       <div class="tabla-scroll"><table>
         <tr><th>Material</th><th>Vida útil aprox.*</th><th>Ventajas</th><th>Ideal para</th></tr>
@@ -580,7 +611,7 @@
   </details>
 
   <details class="acordeon">
-    <summary><span class="num">6</span> Resistencia (letra “R”) e interferencias</summary>
+    <summary><span class="num">7</span> Resistencia (letra “R”) e interferencias</summary>
     <div class="acordeon-cuerpo">
       <p>La letra <b>R</b> en el código (BK<b>R</b>6E, K20P<b>R</b>-U, <b>R</b>C12YC) indica que la bujía incorpora una <b>resistencia interna de aproximadamente 5&nbsp;kΩ</b> en el terminal central.</p>
       <ul>
@@ -593,7 +624,7 @@
   </details>
 
   <details class="acordeon">
-    <summary><span class="num">7</span> Calibración (gap), torque y consejos de instalación</summary>
+    <summary><span class="num">8</span> Calibración (gap), torque y consejos de instalación</summary>
     <div class="acordeon-cuerpo">
       <h4>Calibración (gap)</h4>
       <ul>
@@ -618,13 +649,14 @@
   </details>
 
   <details class="acordeon">
-    <summary><span class="num">8</span> Preguntas frecuentes del mostrador</summary>
+    <summary><span class="num">9</span> Preguntas frecuentes del mostrador</summary>
     <div class="acordeon-cuerpo">
       <p><b>¿Puedo cruzar marcas sin problema?</b> Sí, siempre que coincidan rosca, alcance, grado térmico, resistor y tipo de asiento. Este catálogo muestra las equivalencias comerciales más aceptadas, pero la referencia final es el catálogo oficial de cada fabricante.</p>
       <p><b>¿Cada cuánto se cambian?</b> Cobre: 20–40&nbsp;mil km · Platino: 60–80&nbsp;mil km · Iridio: 80–120&nbsp;mil km. Con GNV/GLP reduzca el intervalo ~40% y prefiera una bujía un grado más fría.</p>
       <p><b>¿Por qué mi vehículo a gas quema bujías?</b> El gas quema más caliente y seco. Use bujías un grado más frías, preferiblemente de iridio, y revise la calibración con más frecuencia.</p>
       <p><b>¿“Más fría” significa peor chispa?</b> No. El grado térmico solo describe cómo la bujía disipa calor; la energía de la chispa la determina el sistema de encendido.</p>
       <p><b>¿Se cambian todas o solo la dañada?</b> Siempre el juego completo. Bujías con desgaste distinto producen combustión despareja y vibración.</p>
+      <p><b>¿Motorcraft solo sirve para Ford?</b> Es la marca de equipo original de Ford y su catálogo está pensado para esa familia, pero como cualquier bujía puede cruzarse a otras marcas si coinciden todas las especificaciones. En sentido inverso, un Ford puede usar NGK, DENSO o Champion equivalentes sin problema.</p>
     </div>
   </details>
 </section>
@@ -633,7 +665,7 @@
 <section id="nosotros" class="pantalla">
   <div class="hero">
     <h1>ALTYCAR · Repuestos automotrices</h1>
-    <p>Especialistas en encendido y mantenimiento para el parque automotor latinoamericano. Bujías originales NGK, DENSO y Champion con asesoría técnica real.</p>
+    <p>Especialistas en encendido y mantenimiento para el parque automotor latinoamericano. Bujías originales NGK, DENSO, Champion y Motorcraft con asesoría técnica real.</p>
   </div>
   <div class="dos-columnas">
     <div class="tarjeta-info">
@@ -662,14 +694,14 @@
   <div class="footer-inner">
     <div>
       <strong>altycar</strong>
-      <p>Catálogo público de aplicación de bujías<br>NGK · DENSO · Champion</p>
+      <p>Catálogo público de aplicación de bujías<br>NGK · DENSO · Champion · Motorcraft</p>
     </div>
     <div>
       <p><b style="color:#fff">Secciones</b><br>
       Buscador por código y vehículo<br>Catálogo de equivalencias<br>Guía de nomenclatura</p>
     </div>
   </div>
-  <p class="aviso-legal">⚠ Los cruces de referencia, calibraciones y aplicaciones mostrados son <b>orientativos</b> y se publican como apoyo comercial. Antes de instalar, confirme siempre la aplicación en el catálogo oficial del fabricante de la bujía y en el manual del vehículo. NGK, DENSO y Champion son marcas registradas de sus respectivos propietarios; ALTYCAR no está afiliada a ellas.</p>
+  <p class="aviso-legal">⚠ Los cruces de referencia, calibraciones y aplicaciones mostrados son <b>orientativos</b> y se publican como apoyo comercial. Antes de instalar, confirme siempre la aplicación en el catálogo oficial del fabricante de la bujía y en el manual del vehículo. NGK, DENSO, Champion y Motorcraft son marcas registradas de sus respectivos propietarios; ALTYCAR no está afiliada a ellas.</p>
 </footer>
 
 <!-- barra inferior en móvil -->
@@ -736,8 +768,17 @@ const BUJIAS = [
    desc:"Línea G-Power con punta de platino: mayor duración que el cobre a precio accesible."},
   {id:"bkr5egp",  ngk:"BKR5EGP",   denso:"PK16PR-L11", champion:"—",       tipo:"platino", gap:"0.8 mm", rosca:"14 × 19 mm", hex:"16 mm", grado:"NGK 5 / DENSO 16",
    desc:"G-Power de grado 5, sustituto de larga vida para la familia BKR5E."},
-  {id:"tr55",     ngk:"TR55",      denso:"—",          champion:"RS12PYC5",tipo:"platino", gap:"1.52 mm", rosca:"14 × 17.5 mm", hex:"16 mm", grado:"NGK 5",
-   desc:"Asiento cónico, gap ancho. Aplicación típica: V8 Vortec de Chevrolet (Silverado, Tahoe)."},
+  {id:"tr55",     ngk:"TR55",      denso:"—",          champion:"RS12PYC5",motorcraft:"AGSF32PM", tipo:"platino", gap:"1.52 mm", rosca:"14 × 17.5 mm", hex:"16 mm", grado:"NGK 5",
+   desc:"Asiento cónico, gap ancho. Aplicación típica: V8 Vortec de Chevrolet y V6 de Ford Explorer."},
+  // ------- Motorcraft (equipo original Ford) -------
+  {id:"agsf32c",  ngk:"TR5B-13",   denso:"—",          champion:"—",       motorcraft:"AGSF32C", tipo:"cobre", gap:"1.3 mm", rosca:"14 mm asiento cónico", hex:"16 mm", grado:"Motorcraft 3",
+   desc:"Asiento cónico de equipo original Ford. La bujía clásica del 1.6 Rocam (Fiesta Power/Move, Ka, EcoSport)."},
+  {id:"sp479",    ngk:"—",         denso:"—",          champion:"—",       motorcraft:"SP-479 · AGSF-22WM", tipo:"platino", gap:"1.35 mm", rosca:"14 mm asiento cónico", hex:"16 mm", grado:"Motorcraft 2",
+   desc:"Platino de equipo original para los V8 Triton 2V. Se pide en mostrador por su número de servicio SP-479."},
+  {id:"sp546",    ngk:"—",         denso:"—",          champion:"—",       motorcraft:"SP-546 · PZT-14F", tipo:"platino", gap:"1.02–1.12 mm", rosca:"16 mm rosca larga", hex:"14.3 mm", grado:"—",
+   desc:"Bujía especial de rosca larga del Triton 5.4 3V. Extraiga con el motor tibio y siguiendo el procedimiento Ford: es propensa a partirse."},
+  {id:"sp520",    ngk:"—",         denso:"—",          champion:"—",       motorcraft:"SP-520 · CYFS-12Y-T", tipo:"platino", gap:"1.3 mm", rosca:"12 × 26.5 mm", hex:"14 mm", grado:"—",
+   desc:"Electrodo fino de metal precioso, equipo original de los Duratec 2.5 (Fusion, Escape). Verificar el SP exacto por VIN en casos 2013+."},
   // ------- Iridio -------
   {id:"bkr6eix",  ngk:"BKR6EIX",   denso:"IK20",       champion:"—",       tipo:"iridio", gap:"0.8 mm", rosca:"14 × 19 mm", hex:"16 mm", grado:"NGK 6 / DENSO 20",
    desc:"El upgrade de iridio más popular: sustituye directamente a la BKR6E / K20PR-U."},
@@ -783,9 +824,12 @@ const VEHICULOS = [
   {marca:"Toyota", modelo:"4Runner", anos:"1996–2002", motor:"3.4L V6 5VZ-FE", bujia:"bkr6eya", cant:6},
   {marca:"Toyota", modelo:"Terios (Daihatsu)", anos:"2002–2007", motor:"1.3L K3-VE", bujia:"bkr6e11", cant:4},
   // Ford
-  {marca:"Ford", modelo:"Fiesta / Ka (Rocam)", anos:"2003–2010", motor:"1.6L 8V Rocam", bujia:"bpr6es", cant:4},
+  {marca:"Ford", modelo:"Fiesta / Ka / EcoSport (Rocam)", anos:"2003–2010", motor:"1.6L 8V Rocam", bujia:"agsf32c", cant:4},
   {marca:"Ford", modelo:"Fiesta / Focus (Sigma)", anos:"2011–2019", motor:"1.6L 16V Duratec", bujia:"bkr6eix11", cant:4},
   {marca:"Ford", modelo:"Explorer", anos:"1997–2005", motor:"4.0L V6 SOHC", bujia:"tr55", cant:6},
+  {marca:"Ford", modelo:"F-150 / F-250 / Expedition", anos:"1997–2003", motor:"4.6 / 5.4L V8 Triton 2V", bujia:"sp479", cant:8},
+  {marca:"Ford", modelo:"F-150 FX4 / Lobo", anos:"2004–2008", motor:"5.4L V8 Triton 3V", bujia:"sp546", cant:8},
+  {marca:"Ford", modelo:"Fusion / Escape", anos:"2009–2012", motor:"2.5L Duratec", bujia:"sp520", cant:4},
   // Chery / chinos
   {marca:"Chery", modelo:"QQ", anos:"2007–2015", motor:"0.8 / 1.1L", bujia:"bkr6e11", cant:3},
   {marca:"Chery", modelo:"Arauca / X1", anos:"2011–2017", motor:"1.3L SQR473F", bujia:"bkr6e11", cant:4},
@@ -887,7 +931,7 @@ function tarjetaBujia(b, marcaResaltada, i=0){
       <span class="chip ${b.tipo}">${TIPO_NOMBRE[b.tipo]}</span>
     </div>
     <div class="equivalencias">
-      ${eq("NGK", b.ngk)}${eq("DENSO", b.denso)}${eq("CHAMPION", b.champion)}
+      ${eq("NGK", b.ngk)}${eq("DENSO", b.denso)}${eq("CHAMPION", b.champion)}${eq("MOTORCRAFT", b.motorcraft)}
     </div>
     <div class="specs">
       <span>Gap: <b>${b.gap}</b></span>
@@ -911,6 +955,7 @@ function buscarPorCodigo(anim=false){
     if(normalizar(b.ngk).includes(q)) marca = "NGK";
     else if(normalizar(b.denso).includes(q)) marca = "DENSO";
     else if(normalizar(b.champion).includes(q)) marca = "CHAMPION";
+    else if(normalizar(b.motorcraft).includes(q)) marca = "MOTORCRAFT";
     if(marca) hallados.push({b, marca});
   }
   if(!hallados.length){
@@ -920,7 +965,7 @@ function buscarPorCodigo(anim=false){
     </div>`;
     return;
   }
-  cont.innerHTML = `<p class="contador">${hallados.length} resultado(s) — se muestran las equivalencias en las tres marcas</p>
+  cont.innerHTML = `<p class="contador">${hallados.length} resultado(s) — se muestran las equivalencias en todas las marcas</p>
     <div class="grid">${hallados.map((h,i)=>tarjetaBujia(h.b, h.marca, anim?i:0)).join("")}</div>`;
 }
 
@@ -968,6 +1013,7 @@ function buscarPorVehiculo(anim=false){
           <span class="cod"><b>NGK</b>${b.ngk}</span>
           <span class="cod"><b>DENSO</b>${b.denso}</span>
           <span class="cod"><b>CHAMPION</b>${b.champion}</span>
+          <span class="cod"><b>MOTORCRAFT</b>${b.motorcraft||"—"}</span>
           <button class="btn-mini" onclick="verFicha('${b.id}')">Ver ficha</button>
         </div>
       </div>`;
