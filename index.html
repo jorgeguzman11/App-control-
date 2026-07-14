@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="ALTYCAR — Catálogo de bujías NGK, DENSO y Champion. Busca por código o por vehículo. Equivalencias, grados térmicos y guía de nomenclatura para el mercado automotriz latinoamericano.">
+<meta name="theme-color" content="#C8102E">
+<title>ALTYCAR · Catálogo de Bujías</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rojo:#C8102E;
+    --rojo-oscuro:#9B0A22;
+    --rojo-claro:#FDECEE;
+    --blanco:#FFFFFF;
+    --gris-fondo:#F6F6F8;
+    --gris-borde:#E4E4EA;
+    --tinta:#1B1B22;
+    --tinta-suave:#5A5A66;
+    --ok:#0E7C42;
+    --radio:14px;
+    --sombra:0 2px 10px rgba(27,27,34,.07);
+    --fuente:'Barlow',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    --fuente-titulo:'Barlow Condensed','Barlow',system-ui,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--fuente);
+    color:var(--tinta);
+    background:var(--gris-fondo);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{max-width:100%}
+  button{font-family:inherit;cursor:pointer}
+  input,select{font-family:inherit}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:var(--blanco);
+    border-bottom:3px solid var(--rojo);
+    box-shadow:var(--sombra);
+  }
+  .header-inner{
+    max-width:1100px;margin:0 auto;
+    display:flex;align-items:center;gap:14px;
+    padding:10px 16px;
+  }
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--tinta)}
+  .logo-icon{
+    width:42px;height:42px;border-radius:10px;
+    background:var(--rojo);display:grid;place-items:center;flex:none;
+  }
+  .logo-icon svg{width:26px;height:26px}
+  .logo-texto{display:flex;flex-direction:column;line-height:1.05}
+  .logo-nombre{font-family:var(--fuente-titulo);font-weight:800;font-size:1.45rem;letter-spacing:.5px}
+  .logo-nombre em{font-style:normal;color:var(--rojo)}
+  .logo-sub{font-size:.68rem;font-weight:600;color:var(--tinta-suave);letter-spacing:1.6px;text-transform:uppercase}
+
+  nav{
+    max-width:1100px;margin:0 auto;
+    display:flex;gap:2px;overflow-x:auto;
+    padding:0 10px;
+    scrollbar-width:none;
+  }
+  nav::-webkit-scrollbar{display:none}
+  nav button{
+    background:none;border:none;
+    font-weight:600;font-size:.92rem;color:var(--tinta-suave);
+    padding:10px 14px 12px;white-space:nowrap;
+    border-bottom:3px solid transparent;margin-bottom:-3px;
+    transition:color .15s;
+  }
+  nav button:hover{color:var(--tinta)}
+  nav button.activa{color:var(--rojo);border-bottom-color:var(--rojo)}
+
+  main{max-width:1100px;margin:0 auto;padding:20px 16px 70px}
+  section.pantalla{display:none;animation:aparecer .25s ease}
+  section.pantalla.visible{display:block}
+  @keyframes aparecer{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:linear-gradient(135deg,var(--rojo) 0%,var(--rojo-oscuro) 100%);
+    color:#fff;border-radius:var(--radio);
+    padding:34px 26px;margin-bottom:22px;
+    position:relative;overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;right:-70px;top:-70px;
+    width:260px;height:260px;border-radius:50%;
+    background:rgba(255,255,255,.08);
+  }
+  .hero h1{
+    font-family:var(--fuente-titulo);font-weight:800;
+    font-size:clamp(1.7rem,5vw,2.6rem);line-height:1.1;letter-spacing:.5px;
+  }
+  .hero p{margin-top:8px;max-width:560px;font-size:1rem;opacity:.95}
+  .hero .marcas{
+    display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;position:relative;z-index:1;
+  }
+  .hero .marcas span{
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
+    padding:4px 14px;border-radius:99px;font-weight:700;font-size:.82rem;letter-spacing:.8px;
+  }
+
+  /* ---------- Buscador ---------- */
+  .panel{
+    background:var(--blanco);border:1px solid var(--gris-borde);
+    border-radius:var(--radio);box-shadow:var(--sombra);
+    padding:20px;margin-bottom:20px;
+  }
+  .modos{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+  .modos button{
+    flex:1;min-width:150px;
+    border:2px solid var(--gris-borde);background:var(--blanco);
+    border-radius:10px;padding:11px 14px;
+    font-weight:700;font-size:.95rem;color:var(--tinta-suave);
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    transition:all .15s;
+  }
+  .modos button.activa{
+    border-color:var(--rojo);color:var(--rojo);background:var(--rojo-claro);
+  }
+  .fila-busqueda{display:flex;gap:10px;flex-wrap:wrap}
+  .fila-busqueda input[type=search]{
+    flex:1;min-width:220px;
+    border:2px solid var(--gris-borde);border-radius:10px;
+    padding:12px 16px;font-size:1.05rem;font-weight:500;
+    outline:none;transition:border-color .15s;
+  }
+  .fila-busqueda input[type=search]:focus{border-color:var(--rojo)}
+  .fila-busqueda select{
+    flex:1;min-width:160px;
+    border:2px solid var(--gris-borde);border-radius:10px;
+    padding:12px;font-size:1rem;font-weight:600;background:#fff;color:var(--tinta);
+    outline:none;
+  }
+  .fila-busqueda select:focus{border-color:var(--rojo)}
+  .btn-rojo{
+    background:var(--rojo);color:#fff;border:none;border-radius:10px;
+    padding:12px 26px;font-weight:700;font-size:1rem;letter-spacing:.3px;
+    transition:background .15s;
+  }
+  .btn-rojo:hover{background:var(--rojo-oscuro)}
+  .ayuda-busqueda{margin-top:10px;font-size:.85rem;color:var(--tinta-suave)}
+  .ayuda-busqueda code{
+    background:var(--gris-fondo);border:1px solid var(--gris-borde);
+    padding:1px 7px;border-radius:6px;font-size:.8rem;font-weight:600;cursor:pointer;
+  }
+  .ayuda-busqueda code:hover{border-color:var(--rojo);color:var(--rojo)}
+
+  /* ---------- Resultados / tarjetas ---------- */
+  .contador{font-size:.9rem;color:var(--tinta-suave);margin:4px 2px 12px;font-weight:600}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+  .tarjeta{
+    background:var(--blanco);border:1px solid var(--gris-borde);
+    border-radius:var(--radio);box-shadow:var(--sombra);
+    padding:18px;display:flex;flex-direction:column;gap:12px;
+  }
+  .tarjeta-cab{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .tarjeta h3{
+    font-family:var(--fuente-titulo);font-size:1.35rem;font-weight:800;letter-spacing:.4px;line-height:1.1;
+  }
+  .tarjeta h3 small{display:block;font-family:var(--fuente);font-size:.78rem;font-weight:600;color:var(--tinta-suave);letter-spacing:.4px;margin-top:3px}
+  .chip{
+    flex:none;padding:4px 12px;border-radius:99px;
+    font-size:.72rem;font-weight:800;letter-spacing:.8px;text-transform:uppercase;
+  }
+  .chip.cobre{background:#FFF3E0;color:#B26A00;border:1px solid #F1D3A0}
+  .chip.platino{background:#EEF2F7;color:#44566B;border:1px solid #CCD6E2}
+  .chip.iridio{background:var(--rojo-claro);color:var(--rojo);border:1px solid #F2B8C1}
+  .chip.moto{background:#E8F5EE;color:var(--ok);border:1px solid #BCE0CC}
+  .equivalencias{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .equiv{
+    background:var(--gris-fondo);border:1px solid var(--gris-borde);
+    border-radius:10px;padding:8px 10px;text-align:center;
+  }
+  .equiv b{display:block;font-size:.66rem;letter-spacing:1.2px;color:var(--tinta-suave);text-transform:uppercase}
+  .equiv span{font-weight:700;font-size:clamp(.72rem,2.6vw,.9rem);word-break:break-word}
+  .equiv.resaltada{border-color:var(--rojo);background:var(--rojo-claro)}
+  .equiv.resaltada span{color:var(--rojo)}
+  .specs{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;color:var(--tinta-suave)}
+  .specs b{color:var(--tinta);font-weight:700}
+  .tarjeta .aplicaciones{
+    border-top:1px dashed var(--gris-borde);padding-top:10px;
+    font-size:.85rem;color:var(--tinta-suave);
+  }
+  .tarjeta .aplicaciones b{color:var(--tinta)}
+  .sin-resultados{
+    background:var(--blanco);border:2px dashed var(--gris-borde);border-radius:var(--radio);
+    padding:38px 20px;text-align:center;color:var(--tinta-suave);
+  }
+  .sin-resultados strong{display:block;font-size:1.1rem;color:var(--tinta);margin-bottom:6px}
+
+  /* resultado por vehículo */
+  .veh-item{
+    background:var(--blanco);border:1px solid var(--gris-borde);border-radius:var(--radio);
+    box-shadow:var(--sombra);padding:16px 18px;margin-bottom:12px;
+    display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
+  }
+  .veh-info h3{font-family:var(--fuente-titulo);font-size:1.25rem;font-weight:800;letter-spacing:.4px}
+  .veh-info p{font-size:.86rem;color:var(--tinta-suave);font-weight:500}
+  .veh-plug{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .veh-plug .cod{
+    background:var(--gris-fondo);border:1px solid var(--gris-borde);border-radius:8px;
+    padding:5px 10px;font-size:.82rem;font-weight:700;
+  }
+  .veh-plug .cod b{font-size:.62rem;letter-spacing:1px;color:var(--tinta-suave);display:block;text-transform:uppercase;font-weight:700}
+  .btn-mini{
+    background:#fff;border:2px solid var(--rojo);color:var(--rojo);
+    border-radius:8px;padding:7px 14px;font-weight:700;font-size:.82rem;
+  }
+  .btn-mini:hover{background:var(--rojo);color:#fff}
+
+  /* ---------- Filtros catálogo ---------- */
+  .filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .filtros button{
+    border:2px solid var(--gris-borde);background:#fff;border-radius:99px;
+    padding:7px 18px;font-weight:700;font-size:.86rem;color:var(--tinta-suave);
+  }
+  .filtros button.activa{border-color:var(--rojo);color:var(--rojo);background:var(--rojo-claro)}
+
+  /* ---------- Guía ---------- */
+  .seccion-titulo{
+    font-family:var(--fuente-titulo);font-weight:800;font-size:1.7rem;letter-spacing:.5px;
+    margin:8px 2px 4px;display:flex;align-items:center;gap:10px;
+  }
+  .seccion-titulo::before{content:"";width:6px;height:26px;background:var(--rojo);border-radius:3px}
+  .seccion-sub{color:var(--tinta-suave);margin:0 2px 18px;font-size:.95rem}
+  details.acordeon{
+    background:var(--blanco);border:1px solid var(--gris-borde);border-radius:var(--radio);
+    box-shadow:var(--sombra);margin-bottom:12px;overflow:hidden;
+  }
+  details.acordeon summary{
+    list-style:none;cursor:pointer;
+    padding:16px 20px;font-weight:700;font-size:1.05rem;
+    display:flex;align-items:center;gap:12px;
+  }
+  details.acordeon summary::-webkit-details-marker{display:none}
+  details.acordeon summary .num{
+    flex:none;width:30px;height:30px;border-radius:8px;
+    background:var(--rojo);color:#fff;display:grid;place-items:center;
+    font-family:var(--fuente-titulo);font-weight:800;font-size:1rem;
+  }
+  details.acordeon summary::after{
+    content:"+";margin-left:auto;font-size:1.5rem;font-weight:400;color:var(--rojo);
+    transition:transform .2s;
+  }
+  details.acordeon[open] summary::after{transform:rotate(45deg)}
+  .acordeon-cuerpo{padding:0 20px 20px;color:#333;font-size:.95rem}
+  .acordeon-cuerpo p{margin-bottom:10px}
+  .acordeon-cuerpo ul{margin:0 0 10px 20px}
+  .acordeon-cuerpo li{margin-bottom:5px}
+  .acordeon-cuerpo h4{
+    font-family:var(--fuente-titulo);font-size:1.1rem;font-weight:800;letter-spacing:.4px;
+    margin:16px 0 8px;color:var(--rojo);
+  }
+  .tabla-scroll{overflow-x:auto;border:1px solid var(--gris-borde);border-radius:10px;margin:10px 0 14px}
+  table{border-collapse:collapse;width:100%;min-width:480px;font-size:.88rem;background:#fff}
+  th{
+    background:var(--tinta);color:#fff;text-align:left;
+    padding:9px 12px;font-weight:700;font-size:.78rem;letter-spacing:.8px;text-transform:uppercase;white-space:nowrap;
+  }
+  td{padding:8px 12px;border-top:1px solid var(--gris-borde);vertical-align:top}
+  tr:nth-child(even) td{background:var(--gris-fondo)}
+  td b{color:var(--rojo)}
+  .codigo-desglosado{
+    display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px;
+  }
+  .codigo-desglosado span{
+    background:var(--rojo-claro);border:1.5px solid var(--rojo);color:var(--rojo);
+    font-family:var(--fuente-titulo);font-weight:800;font-size:1.5rem;
+    width:46px;height:46px;display:grid;place-items:center;border-radius:10px;
+  }
+  .nota{
+    background:var(--rojo-claro);border-left:4px solid var(--rojo);
+    border-radius:0 10px 10px 0;padding:12px 16px;margin:12px 0;
+    font-size:.9rem;
+  }
+  .nota b{color:var(--rojo)}
+  .escala-termica{
+    display:flex;border-radius:10px;overflow:hidden;margin:12px 0;
+    font-size:.78rem;font-weight:700;color:#fff;text-align:center;min-height:52px;
+  }
+  .escala-termica div{flex:1;display:flex;flex-direction:column;justify-content:center;padding:6px 4px;line-height:1.25}
+  .escala-termica small{font-weight:600;opacity:.9}
+
+  /* ---------- Nosotros ---------- */
+  .dos-columnas{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:720px){.dos-columnas{grid-template-columns:1fr}}
+  .tarjeta-info{
+    background:var(--blanco);border:1px solid var(--gris-borde);border-radius:var(--radio);
+    box-shadow:var(--sombra);padding:22px;
+  }
+  .tarjeta-info h3{font-family:var(--fuente-titulo);font-size:1.3rem;font-weight:800;letter-spacing:.4px;margin-bottom:8px;color:var(--rojo)}
+  .tarjeta-info p,.tarjeta-info li{font-size:.94rem;color:#333}
+  .tarjeta-info ul{margin:6px 0 0 20px}
+
+  /* ---------- Footer ---------- */
+  footer{
+    background:var(--tinta);color:#CFCFD8;margin-top:40px;
+    padding:30px 16px 90px;font-size:.86rem;
+  }
+  .footer-inner{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
+  footer strong{color:#fff;font-family:var(--fuente-titulo);font-size:1.2rem;letter-spacing:.6px}
+  footer strong em{font-style:normal;color:var(--rojo)}
+  .aviso-legal{max-width:1100px;margin:18px auto 0;font-size:.78rem;opacity:.75;border-top:1px solid #35353F;padding-top:14px}
+
+  /* barra inferior móvil */
+  .nav-movil{
+    position:fixed;bottom:0;left:0;right:0;z-index:60;
+    background:var(--blanco);border-top:1px solid var(--gris-borde);
+    display:none;justify-content:space-around;
+    padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+    box-shadow:0 -2px 12px rgba(27,27,34,.08);
+  }
+  .nav-movil button{
+    background:none;border:none;color:var(--tinta-suave);
+    display:flex;flex-direction:column;align-items:center;gap:2px;
+    font-size:.64rem;font-weight:700;padding:4px 10px;letter-spacing:.3px;
+  }
+  .nav-movil button svg{width:22px;height:22px}
+  .nav-movil button.activa{color:var(--rojo)}
+  @media(max-width:640px){
+    .nav-movil{display:flex}
+    nav{display:none}
+    main{padding-bottom:20px}
+    footer{padding-bottom:110px}
+    .equivalencias{grid-template-columns:repeat(3,1fr)}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#" onclick="irA('buscador');return false">
+      <span class="logo-icon" aria-hidden="true">
+        <!-- ícono bujía -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 2h6M10 2v3h4V2M9 5h6v4l-1.5 1.5h-3L9 9V5zM8.5 10.5h7M9.5 12.5h5M12 12.5V17M10 17h4l-1 3h-2l-1-3z"/>
+        </svg>
+      </span>
+      <span class="logo-texto">
+        <span class="logo-nombre">ALTY<em>CAR</em></span>
+        <span class="logo-sub">Catálogo de bujías</span>
+      </span>
+    </a>
+  </div>
+  <nav id="navPrincipal">
+    <button data-pantalla="buscador" class="activa" onclick="irA('buscador')">🔎 Buscador</button>
+    <button data-pantalla="catalogo" onclick="irA('catalogo')">📖 Catálogo</button>
+    <button data-pantalla="guia" onclick="irA('guia')">🎓 Guía de bujías</button>
+    <button data-pantalla="nosotros" onclick="irA('nosotros')">🏪 Nosotros</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- ============ PANTALLA: BUSCADOR ============ -->
+<section id="buscador" class="pantalla visible">
+  <div class="hero">
+    <h1>Encuentra la bujía exacta para tu vehículo</h1>
+    <p>Consulta equivalencias entre las principales marcas del mercado latinoamericano y verifica la aplicación correcta por código o por vehículo.</p>
+    <div class="marcas"><span>NGK</span><span>DENSO</span><span>CHAMPION</span></div>
+  </div>
+
+  <div class="panel">
+    <div class="modos">
+      <button id="modoCodigo" class="activa" onclick="cambiarModo('codigo')">🔧 Buscar por código</button>
+      <button id="modoVehiculo" onclick="cambiarModo('vehiculo')">🚗 Buscar por vehículo</button>
+    </div>
+
+    <!-- búsqueda por código -->
+    <div id="formCodigo">
+      <div class="fila-busqueda">
+        <input type="search" id="inputCodigo" placeholder="Ej: BKR6E-11, K20PR-U11, RC12YC…" autocomplete="off" oninput="buscarPorCodigo()" onkeydown="if(event.key==='Enter')buscarPorCodigo()">
+        <button class="btn-rojo" onclick="buscarPorCodigo()">Buscar</button>
+      </div>
+      <p class="ayuda-busqueda">
+        Escribe el código de cualquier marca (con o sin guiones). Prueba:
+        <code onclick="probarCodigo('BKR6E-11')">BKR6E-11</code>
+        <code onclick="probarCodigo('K16PR-U11')">K16PR-U11</code>
+        <code onclick="probarCodigo('RC12YC')">RC12YC</code>
+        <code onclick="probarCodigo('SC20HR11')">SC20HR11</code>
+      </p>
+    </div>
+
+    <!-- búsqueda por vehículo -->
+    <div id="formVehiculo" style="display:none">
+      <div class="fila-busqueda">
+        <select id="selMarca" onchange="cargarModelos();buscarPorVehiculo()">
+          <option value="">Todas las marcas</option>
+        </select>
+        <select id="selModelo" onchange="buscarPorVehiculo()">
+          <option value="">Todos los modelos</option>
+        </select>
+        <input type="search" id="inputVehiculo" placeholder="Ej: Corolla, Hilux 2.7, Aveo…" autocomplete="off" oninput="buscarPorVehiculo()">
+      </div>
+      <p class="ayuda-busqueda">Filtra por marca y modelo, o escribe libremente (modelo, motor o año).</p>
+    </div>
+  </div>
+
+  <div id="resultados"></div>
+</section>
+
+<!-- ============ PANTALLA: CATÁLOGO ============ -->
+<section id="catalogo" class="pantalla">
+  <h2 class="seccion-titulo">Catálogo de referencias cruzadas</h2>
+  <p class="seccion-sub">Equivalencias entre NGK, DENSO y Champion con sus especificaciones técnicas y aplicaciones más comunes en Latinoamérica.</p>
+  <div class="filtros" id="filtrosCatalogo">
+    <button class="activa" data-f="todos" onclick="filtrarCatalogo('todos',this)">Todas</button>
+    <button data-f="cobre" onclick="filtrarCatalogo('cobre',this)">Cobre / Níquel</button>
+    <button data-f="platino" onclick="filtrarCatalogo('platino',this)">Platino</button>
+    <button data-f="iridio" onclick="filtrarCatalogo('iridio',this)">Iridio</button>
+    <button data-f="moto" onclick="filtrarCatalogo('moto',this)">Motos</button>
+  </div>
+  <div class="grid" id="gridCatalogo"></div>
+</section>
+
+<!-- ============ PANTALLA: GUÍA ============ -->
+<section id="guia" class="pantalla">
+  <h2 class="seccion-titulo">Guía técnica: entiende la nomenclatura</h2>
+  <p class="seccion-sub">Cada letra y número del código de una bujía describe sus características físicas y térmicas. Aprende a leerlos como un profesional.</p>
+
+  <details class="acordeon" open>
+    <summary><span class="num">1</span> ¿Qué es el grado térmico (rango de calor)?</summary>
+    <div class="acordeon-cuerpo">
+      <p>El <b>grado térmico</b> indica la capacidad de la bujía para <b>disipar el calor</b> de su punta hacia la culata del motor. No tiene nada que ver con la "potencia de la chispa": es puramente una característica de transferencia de calor.</p>
+      <ul>
+        <li><b>Bujía caliente:</b> retiene más calor en la punta. Ideal para motores de baja exigencia, uso urbano y recorridos cortos, porque alcanza rápido su temperatura de autolimpieza (~450&nbsp;°C) y evita que se carbonice.</li>
+        <li><b>Bujía fría:</b> disipa el calor rápidamente. Necesaria en motores de alta compresión, turbo, GNV/GLP o uso exigente (carga pesada, carretera, competencia), porque evita el <b>preencendido</b> y la <b>detonación</b> (por encima de ~850&nbsp;°C la punta puede encender la mezcla antes de tiempo).</li>
+      </ul>
+      <div class="escala-termica" aria-label="Escala de grado térmico">
+        <div style="background:#E4572E">CALIENTE<small>NGK 2–4 · DENSO 9–14<br>uso urbano ligero</small></div>
+        <div style="background:#C8102E">MEDIA<small>NGK 5–7 · DENSO 16–22<br>la mayoría de autos de calle</small></div>
+        <div style="background:#5A5A66">FRÍA<small>NGK 8–12 · DENSO 24–35<br>turbo · GNV · competencia</small></div>
+      </div>
+      <div class="nota"><b>¡Ojo!</b> Las escalas van en sentidos opuestos según la marca: en <b>NGK y DENSO</b> un número <b>mayor = más fría</b>; en <b>Champion</b> un número <b>mayor = más caliente</b>. Por eso una NGK "6" equivale aprox. a una DENSO "20" y a una Champion "9".</div>
+      <h4>Tabla comparativa de grados térmicos</h4>
+      <div class="tabla-scroll"><table>
+        <tr><th>NGK</th><th>DENSO</th><th>Champion</th><th>Aplicación típica</th></tr>
+        <tr><td>4</td><td>14</td><td>11–12</td><td>Motores fríos, uso urbano muy ligero</td></tr>
+        <tr><td>5</td><td>16</td><td>10–11</td><td>Autos de calle estándar (Corolla, Accent, Rio…)</td></tr>
+        <tr><td>6</td><td>20</td><td>8–9</td><td>La más común en LATAM: Aveo, Spark, Lancer, Civic…</td></tr>
+        <tr><td>7</td><td>22</td><td>7–8</td><td>Motores deportivos o de alta compresión</td></tr>
+        <tr><td>8</td><td>24</td><td>6</td><td>Turbo de fábrica, GNV, uso severo</td></tr>
+        <tr><td>9–10</td><td>27–31</td><td>4–5</td><td>Preparaciones y competencia</td></tr>
+      </table></div>
+    </div>
+  </details>
+
+  <details class="acordeon">
+    <summary><span class="num">2</span> Cómo leer un código NGK</summary>
+    <div class="acordeon-cuerpo">
+      <p>Ejemplo clásico del mercado latinoamericano: <b>BKR6E-11</b></p>
+      <div class="codigo-desglosado"><span>B</span><span>K</span><span>R</span><span>6</span><span>E</span><span>-11</span></div>
+      <div class="tabla-scroll"><table>
+        <tr><th>Posición</th><th>Valor</th><th>Significado</th></tr>
+        <tr><td><b>B</b></td><td>Diámetro de rosca</td><td>14&nbsp;mm (A=18&nbsp;mm, B=14&nbsp;mm, C=10&nbsp;mm, D=12&nbsp;mm)</td></tr>
+        <tr><td><b>K</b></td><td>Construcción</td><td>Hexágono 16&nbsp;mm, asiento plano ISO. (P = aislador proyectado, Z = construcción especial, M = compacta)</td></tr>
+        <tr><td><b>R</b></td><td>Resistor</td><td>Incluye resistencia interna (~5&nbsp;kΩ) para suprimir interferencias</td></tr>
+        <tr><td><b>6</b></td><td>Grado térmico</td><td>2 = más caliente … 12 = más fría</td></tr>
+        <tr><td><b>E</b></td><td>Alcance de rosca</td><td>19&nbsp;mm (H = 12.7&nbsp;mm, F = asiento cónico, L = 11.2&nbsp;mm)</td></tr>
+        <tr><td><b>-11</b></td><td>Calibración (gap)</td><td>1.1&nbsp;mm (-9 = 0.9&nbsp;mm, -10 = 1.0&nbsp;mm, -13 = 1.3&nbsp;mm; sin sufijo ≈ 0.8–0.9&nbsp;mm)</td></tr>
+      </table></div>
+      <h4>Sufijos de material y electrodo</h4>
+      <ul>
+        <li><b>S</b> = electrodo estándar con núcleo de cobre (BPR6E<b>S</b>)</li>
+        <li><b>Y</b> = electrodo con ranura en V (BKR5E<b>Y</b>A-11)</li>
+        <li><b>GP / G-Power</b> = punta de platino (BKR6E<b>GP</b>)</li>
+        <li><b>IX</b> = iridio serie mejorada (BKR6E<b>IX</b>)</li>
+        <li><b>Prefijo I / IL / DIL / SIL</b> = iridio "Laser" de equipo original, muchas veces con electrodo de masa de platino (ILKAR7B11, DILKAR6A11)</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="acordeon">
+    <summary><span class="num">3</span> Cómo leer un código DENSO</summary>
+    <div class="acordeon-cuerpo">
+      <p>Ejemplo equivalente al anterior: <b>K20PR-U11</b></p>
+      <div class="codigo-desglosado"><span>K</span><span>20</span><span>P</span><span>R</span><span>-U</span><span>11</span></div>
+      <div class="tabla-scroll"><table>
+        <tr><th>Posición</th><th>Valor</th><th>Significado</th></tr>
+        <tr><td><b>K</b></td><td>Rosca / hexágono</td><td>14&nbsp;mm × 19&nbsp;mm, hex 16&nbsp;mm (W = 14&nbsp;mm hex 20.6, X = 12&nbsp;mm, U = 10&nbsp;mm)</td></tr>
+        <tr><td><b>20</b></td><td>Grado térmico</td><td>9 = más caliente … 37 = más fría (escala más fina que NGK)</td></tr>
+        <tr><td><b>P</b></td><td>Aislador</td><td>Punta de aislador proyectada</td></tr>
+        <tr><td><b>R</b></td><td>Resistor</td><td>Con resistencia antiparasitaria</td></tr>
+        <tr><td><b>-U</b></td><td>Electrodo de masa</td><td>Ranura en "U" (mejor propagación de llama)</td></tr>
+        <tr><td><b>11</b></td><td>Calibración (gap)</td><td>1.1&nbsp;mm</td></tr>
+      </table></div>
+      <h4>Series especiales DENSO</h4>
+      <ul>
+        <li><b>IK / IKH / IXEH</b> = línea Iridium Power / Iridium TT (IK20, IK16)</li>
+        <li><b>SC / SK / FK</b> = iridio de larga duración equipo original (SC20HR11 del Corolla)</li>
+        <li><b>TT</b> = "Twin Tip": ambos electrodos afinados, sin metales preciosos (K20TT)</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="acordeon">
+    <summary><span class="num">4</span> Cómo leer un código CHAMPION</summary>
+    <div class="acordeon-cuerpo">
+      <p>Ejemplo muy vendido en la región (Jeep, Chrysler, GM): <b>RC12YC</b></p>
+      <div class="codigo-desglosado"><span>R</span><span>C</span><span>12</span><span>Y</span><span>C</span></div>
+      <div class="tabla-scroll"><table>
+        <tr><th>Posición</th><th>Valor</th><th>Significado</th></tr>
+        <tr><td><b>R</b></td><td>Resistor</td><td>Con resistencia antiparasitaria</td></tr>
+        <tr><td><b>C</b></td><td>Rosca / asiento</td><td>14&nbsp;mm × 19&nbsp;mm, hex 16&nbsp;mm (N = 14&nbsp;mm hex 20.8, L = 14&nbsp;mm × 11.2&nbsp;mm, Z = especial)</td></tr>
+        <tr><td><b>12</b></td><td>Grado térmico</td><td>¡Al revés que NGK/DENSO! Mayor número = <b>más caliente</b></td></tr>
+        <tr><td><b>Y</b></td><td>Aislador</td><td>Punta proyectada</td></tr>
+        <tr><td><b>C</b></td><td>Electrodo</td><td>Núcleo de cobre (4 = gap ancho, P = platino, E = electrodo especial)</td></tr>
+      </table></div>
+    </div>
+  </details>
+
+  <details class="acordeon">
+    <summary><span class="num">5</span> Materiales: cobre vs. platino vs. iridio</summary>
+    <div class="acordeon-cuerpo">
+      <div class="tabla-scroll"><table>
+        <tr><th>Material</th><th>Vida útil aprox.*</th><th>Ventajas</th><th>Ideal para</th></tr>
+        <tr><td><b>Cobre / Níquel</b></td><td>20.000 – 40.000 km</td><td>Excelente conductividad, precio bajo</td><td>Motores clásicos y de uso general; la opción más vendida en LATAM</td></tr>
+        <tr><td><b>Platino</b></td><td>60.000 – 80.000 km</td><td>Menor desgaste del electrodo, arranque estable</td><td>Vehículos 1997+ con encendido DIS "chispa perdida"</td></tr>
+        <tr><td><b>Iridio</b></td><td>80.000 – 120.000 km</td><td>Electrodo ultrafino (0.4–0.7&nbsp;mm): chispa más concentrada, menor voltaje requerido</td><td>Motores modernos, equipo original de Toyota, Honda, Nissan, Hyundai/Kia</td></tr>
+      </table></div>
+      <div class="nota"><b>Importante:</b> si el vehículo trae iridio de fábrica (ej. Corolla 2009+, Versa, Elantra GDI), reemplace siempre con iridio o platino del mismo alcance térmico. Bajar a cobre acorta drásticamente el intervalo de cambio y puede afectar el consumo. *La vida útil real depende del combustible, el estado del motor y el uso de GNV/GLP (con gas, reduzca el intervalo ~40%).</div>
+    </div>
+  </details>
+
+  <details class="acordeon">
+    <summary><span class="num">6</span> Resistencia (letra “R”) e interferencias</summary>
+    <div class="acordeon-cuerpo">
+      <p>La letra <b>R</b> en el código (BK<b>R</b>6E, K20P<b>R</b>-U, <b>R</b>C12YC) indica que la bujía incorpora una <b>resistencia interna de aproximadamente 5&nbsp;kΩ</b> en el terminal central.</p>
+      <ul>
+        <li>Suprime la interferencia electromagnética (RFI/EMI) que la chispa genera sobre la radio, la ECU y los sensores.</li>
+        <li>Todos los vehículos con inyección electrónica <b>requieren</b> bujías con resistor; usar una sin “R” puede causar fallas de sensores, cortes de encendido y códigos de error.</li>
+        <li>Las bujías sin resistor solo se usan en motores antiguos a carburador sin electrónica, o en algunas aplicaciones agrícolas.</li>
+      </ul>
+      <p>Verificación rápida en el mostrador: con un multímetro entre el terminal y el electrodo central, una bujía con resistor marca entre 3&nbsp;kΩ y 7.5&nbsp;kΩ; una sin resistor marca casi 0&nbsp;Ω.</p>
+    </div>
+  </details>
+
+  <details class="acordeon">
+    <summary><span class="num">7</span> Calibración (gap), torque y consejos de instalación</summary>
+    <div class="acordeon-cuerpo">
+      <h4>Calibración (gap)</h4>
+      <ul>
+        <li>El sufijo numérico indica el gap de fábrica: <b>-9</b> = 0.9&nbsp;mm, <b>-10</b> = 1.0&nbsp;mm, <b>-11</b> = 1.1&nbsp;mm, <b>-13</b> = 1.3&nbsp;mm.</li>
+        <li>Respete el gap que especifica el <b>fabricante del vehículo</b>, no “el que trae la caja”.</li>
+        <li><b>Nunca calibre una bujía de iridio o platino haciendo palanca sobre el electrodo central</b>: la punta fina se fractura. Vienen precalibradas.</li>
+      </ul>
+      <h4>Torque de apriete (rosca 14&nbsp;mm, culata de aluminio)</h4>
+      <ul>
+        <li>Con torquímetro: <b>20 – 30&nbsp;N·m</b> (bujía de asiento plano con junta).</li>
+        <li>Sin torquímetro: apriete a mano hasta asentar y luego <b>1/2 a 2/3 de vuelta</b> (junta nueva) o <b>1/12 de vuelta</b> (asiento cónico).</li>
+        <li>Instale siempre con el <b>motor frío</b> y arranque la rosca a mano para no trasroscar la culata.</li>
+      </ul>
+      <h4>Lectura del electrodo (diagnóstico)</h4>
+      <ul>
+        <li><b>Marrón claro / gris:</b> combustión correcta. ✔</li>
+        <li><b>Negro seco (hollín):</b> mezcla rica, bujía muy fría o uso urbano excesivo.</li>
+        <li><b>Negro aceitoso:</b> paso de aceite (anillos, guías de válvula).</li>
+        <li><b>Blanco / electrodo derretido:</b> sobrecalentamiento, bujía muy caliente, mezcla pobre o detonación. ⚠</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="acordeon">
+    <summary><span class="num">8</span> Preguntas frecuentes del mostrador</summary>
+    <div class="acordeon-cuerpo">
+      <p><b>¿Puedo cruzar marcas sin problema?</b> Sí, siempre que coincidan rosca, alcance, grado térmico, resistor y tipo de asiento. Este catálogo muestra las equivalencias comerciales más aceptadas, pero la referencia final es el catálogo oficial de cada fabricante.</p>
+      <p><b>¿Cada cuánto se cambian?</b> Cobre: 20–40&nbsp;mil km · Platino: 60–80&nbsp;mil km · Iridio: 80–120&nbsp;mil km. Con GNV/GLP reduzca el intervalo ~40% y prefiera una bujía un grado más fría.</p>
+      <p><b>¿Por qué mi vehículo a gas quema bujías?</b> El gas quema más caliente y seco. Use bujías un grado más frías, preferiblemente de iridio, y revise la calibración con más frecuencia.</p>
+      <p><b>¿“Más fría” significa peor chispa?</b> No. El grado térmico solo describe cómo la bujía disipa calor; la energía de la chispa la determina el sistema de encendido.</p>
+      <p><b>¿Se cambian todas o solo la dañada?</b> Siempre el juego completo. Bujías con desgaste distinto producen combustión despareja y vibración.</p>
+    </div>
+  </details>
+</section>
+
+<!-- ============ PANTALLA: NOSOTROS ============ -->
+<section id="nosotros" class="pantalla">
+  <div class="hero">
+    <h1>ALTYCAR · Repuestos automotrices</h1>
+    <p>Especialistas en encendido y mantenimiento para el parque automotor latinoamericano. Bujías originales NGK, DENSO y Champion con asesoría técnica real.</p>
+  </div>
+  <div class="dos-columnas">
+    <div class="tarjeta-info">
+      <h3>¿Por qué comprar en ALTYCAR?</h3>
+      <ul>
+        <li>Bujías 100% originales de las marcas líderes.</li>
+        <li>Verificación de aplicación por código o por vehículo antes de vender.</li>
+        <li>Asesoría sobre grado térmico correcto para vehículos a gasolina y GNV/GLP.</li>
+        <li>Cobertura de las marcas y modelos más comunes de Latinoamérica.</li>
+      </ul>
+    </div>
+    <div class="tarjeta-info">
+      <h3>Contáctanos</h3>
+      <p>📍 Dirección: <em>(agrega aquí la dirección de tu tienda)</em></p>
+      <p>📱 WhatsApp: <em>(agrega tu número, ej. +58 4XX-XXXXXXX)</em></p>
+      <p>✉️ Correo: <em>(agrega tu correo de ventas)</em></p>
+      <p>🕘 Horario: Lunes a Sábado</p>
+      <p style="margin-top:10px"><button class="btn-rojo" onclick="alert('Configura tu número de WhatsApp en el código (busca ALTYCAR_WHATSAPP en index.html) para activar este botón.')">💬 Pedir por WhatsApp</button></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <strong>ALTY<em>CAR</em></strong>
+      <p>Catálogo público de aplicación de bujías<br>NGK · DENSO · Champion</p>
+    </div>
+    <div>
+      <p><b style="color:#fff">Secciones</b><br>
+      Buscador por código y vehículo<br>Catálogo de equivalencias<br>Guía de nomenclatura</p>
+    </div>
+  </div>
+  <p class="aviso-legal">⚠ Los cruces de referencia, calibraciones y aplicaciones mostrados son <b>orientativos</b> y se publican como apoyo comercial. Antes de instalar, confirme siempre la aplicación en el catálogo oficial del fabricante de la bujía y en el manual del vehículo. NGK, DENSO y Champion son marcas registradas de sus respectivos propietarios; ALTYCAR no está afiliada a ellas.</p>
+</footer>
+
+<!-- barra inferior en móvil -->
+<div class="nav-movil" id="navMovil">
+  <button data-pantalla="buscador" class="activa" onclick="irA('buscador')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    Buscar
+  </button>
+  <button data-pantalla="catalogo" onclick="irA('catalogo')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>
+    Catálogo
+  </button>
+  <button data-pantalla="guia" onclick="irA('guia')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg>
+    Guía
+  </button>
+  <button data-pantalla="nosotros" onclick="irA('nosotros')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 3l9 6.5"/><path d="M5 8.5V21h14V8.5"/><path d="M9 21v-6h6v6"/></svg>
+    Nosotros
+  </button>
+</div>
+
+<script>
+/* =====================================================================
+   ALTYCAR · Catálogo de bujías
+   Datos referenciales orientados al parque automotor de Latinoamérica.
+   ===================================================================== */
+
+// Configura aquí tu número de WhatsApp (solo dígitos, con código de país)
+const ALTYCAR_WHATSAPP = ""; // ej: "584121234567"
+
+/* ---------- Base de datos de bujías (referencias cruzadas) ---------- */
+const BUJIAS = [
+  {id:"bkr5e11",  ngk:"BKR5E-11",  denso:"K16PR-U11",  champion:"RC12YC",  tipo:"cobre",  gap:"1.1 mm", rosca:"14 × 19 mm", hex:"16 mm", grado:"NGK 5 / DENSO 16",
+   desc:"Una de las bujías más vendidas de la región. Grado térmico medio-caliente para motores de calle."},
+  {id:"bkr6e11",  ngk:"BKR6E-11",  denso:"K20PR-U11",  champion:"RC9YC",   tipo:"cobre",  gap:"1.1 mm", rosca:"14 × 19 mm", hex:"16 mm", grado:"NGK 6 / DENSO 20",
+   desc:"La referencia más común del mercado latinoamericano. Grado térmico medio universal."},
+  {id:"bkr6e",    ngk:"BKR6E",     denso:"K20PR-U",    champion:"RC9YC4",  tipo:"cobre",  gap:"0.8–0.9 mm", rosca:"14 × 19 mm", hex:"16 mm", grado:"NGK 6 / DENSO 20",
+   desc:"Versión con calibración estándar de la BKR6E-11 para sistemas de encendido convencionales."},
+  {id:"bkr7e",    ngk:"BKR7E",     denso:"K22PR-U",    champion:"RC7YC",   tipo:"cobre",  gap:"0.8 mm", rosca:"14 × 19 mm", hex:"16 mm", grado:"NGK 7 / DENSO 22",
+   desc:"Un grado más fría que la BKR6E. Recomendada para motores exigidos o convertidos a GNV/GLP."},
+  {id:"bpr5es",   ngk:"BPR5ES",    denso:"W16EPR-U",   champion:"RN11YC4", tipo:"cobre",  gap:"0.8 mm", rosca:"14 × 19 mm", hex:"20.6 mm", grado:"NGK 5 / DENSO 16",
+   desc:"Hexágono grande (20.6 mm). Clásica de motores japoneses y americanos de los 80–2000."},
+  {id:"bpr6es",   ngk:"BPR6ES",    denso:"W20EPR-U",   champion:"RN9YC",   tipo:"cobre",  gap:"0.8 mm", rosca:"14 × 19 mm", hex:"20.6 mm", grado:"NGK 6 / DENSO 20",
+   desc:"Súper ventas para V6 japoneses, motores carburados y multipunto de los 90."},
+  {id:"bp5es",    ngk:"BP5ES",     denso:"W16EP-U",    champion:"N11YC",   tipo:"cobre",  gap:"0.8 mm", rosca:"14 × 19 mm", hex:"20.6 mm", grado:"NGK 5 / DENSO 16",
+   desc:"Sin resistor: solo para motores antiguos a carburador sin gestión electrónica."},
+  {id:"bkr5eya11",ngk:"BKR5EYA-11",denso:"K16R-U11",   champion:"RC10YC4", tipo:"cobre",  gap:"1.1 mm", rosca:"14 × 19 mm", hex:"16 mm", grado:"NGK 5 / DENSO 16",
+   desc:"Electrodo con ranura en V. Equipo original de varios Toyota serie ZZ y AZ."},
+  {id:"zfr5f11",  ngk:"ZFR5F-11",  denso:"KJ16CR-L11", champion:"RC10PYC4",tipo:"cobre",  gap:"1.1 mm", rosca:"14 × 26.5 mm", hex:"16 mm", grado:"NGK 5 / DENSO 16",
+   desc:"Rosca larga (26.5 mm). Equipo original de Honda serie D y Nissan KA24."},
+  {id:"zfr6f11",  ngk:"ZFR6F-11",  denso:"KJ20CR-L11", champion:"RC8PYC",  tipo:"cobre",  gap:"1.1 mm", rosca:"14 × 26.5 mm", hex:"16 mm", grado:"NGK 6 / DENSO 20",
+   desc:"Un grado más fría que la ZFR5F-11, para los mismos motores con uso exigente."},
+  {id:"lfr6c11",  ngk:"LFR6C-11",  denso:"K20HR-U11",  champion:"—",       tipo:"cobre",  gap:"1.1 mm", rosca:"14 × 26.5 mm", hex:"16 mm", grado:"NGK 6 / DENSO 20",
+   desc:"Rosca larga de asiento plano. Aplicación típica: Toyota Hilux 2.7 (2TR-FE)."},
+  {id:"bkr6eya",  ngk:"BKR6EYA",   denso:"K20R-U11",   champion:"—",       tipo:"cobre",  gap:"0.8 mm", rosca:"14 × 19 mm", hex:"16 mm", grado:"NGK 6 / DENSO 20",
+   desc:"Electrodo ranura en V. Común en Toyota 1FZ/5VZ (Land Cruiser 'Machito', 4Runner)."},
+  {id:"buret",    ngk:"BUR6ET",    denso:"—",          champion:"—",       tipo:"cobre",  gap:"0.8 mm", rosca:"14 × 19 mm", hex:"20.6 mm", grado:"NGK 6",
+   desc:"Tres electrodos de masa. Clásica de VW refrigerados por agua (Gol, Parati, Santana)."},
+  {id:"bkr6ez",   ngk:"BKR6EZ",    denso:"K20PR-ZU",   champion:"—",       tipo:"cobre",  gap:"0.9 mm", rosca:"14 × 19 mm", hex:"16 mm", grado:"NGK 6 / DENSO 20",
+   desc:"Construcción especial para motores Fiat Fire 1.3/1.4 (Palio, Uno, Siena)."},
+  // ------- Platino -------
+  {id:"bkr6egp",  ngk:"BKR6EGP",   denso:"PK20PR-P8",  champion:"—",       tipo:"platino", gap:"0.8 mm", rosca:"14 × 19 mm", hex:"16 mm", grado:"NGK 6 / DENSO 20",
+   desc:"Línea G-Power con punta de platino: mayor duración que el cobre a precio accesible."},
+  {id:"bkr5egp",  ngk:"BKR5EGP",   denso:"PK16PR-L11", champion:"—",       tipo:"platino", gap:"0.8 mm", rosca:"14 × 19 mm", hex:"16 mm", grado:"NGK 5 / DENSO 16",
+   desc:"G-Power de grado 5, sustituto de larga vida para la familia BKR5E."},
+  {id:"tr55",     ngk:"TR55",      denso:"—",          champion:"RS12PYC5",tipo:"platino", gap:"1.52 mm", rosca:"14 × 17.5 mm", hex:"16 mm", grado:"NGK 5",
+   desc:"Asiento cónico, gap ancho. Aplicación típica: V8 Vortec de Chevrolet (Silverado, Tahoe)."},
+  // ------- Iridio -------
+  {id:"bkr6eix",  ngk:"BKR6EIX",   denso:"IK20",       champion:"—",       tipo:"iridio", gap:"0.8 mm", rosca:"14 × 19 mm", hex:"16 mm", grado:"NGK 6 / DENSO 20",
+   desc:"El upgrade de iridio más popular: sustituye directamente a la BKR6E / K20PR-U."},
+  {id:"bkr6eix11",ngk:"BKR6EIX-11",denso:"IK20L",      champion:"—",       tipo:"iridio", gap:"1.1 mm", rosca:"14 × 19 mm", hex:"16 mm", grado:"NGK 6 / DENSO 20",
+   desc:"Versión gap 1.1 mm de la BKR6EIX, reemplazo de iridio para la BKR6E-11."},
+  {id:"bkr5eix11",ngk:"BKR5EIX-11",denso:"IK16",       champion:"—",       tipo:"iridio", gap:"1.1 mm", rosca:"14 × 19 mm", hex:"16 mm", grado:"NGK 5 / DENSO 16",
+   desc:"Iridio de grado 5: upgrade directo para la familia BKR5E-11 / K16PR-U11."},
+  {id:"sc20hr11", ngk:"ILKAR7B11", denso:"SC20HR11",   champion:"—",       tipo:"iridio", gap:"1.1 mm", rosca:"12 × 26.5 mm", hex:"14 mm", grado:"NGK 7 / DENSO 20",
+   desc:"Iridio de larga vida, rosca fina 12 mm. Equipo original del Toyota Corolla 1.8 (2ZR-FE)."},
+  {id:"dilkar6a11",ngk:"DILKAR6A11",denso:"IXEH20TT",  champion:"—",       tipo:"iridio", gap:"1.1 mm", rosca:"12 × 26.5 mm", hex:"14 mm", grado:"NGK 6",
+   desc:"Iridio doble (electrodos central y de masa con metal precioso). Equipo original Nissan HR16DE."},
+  {id:"izfr6k11", ngk:"IZFR6K11",  denso:"SKJ20DR-M11",champion:"—",       tipo:"iridio", gap:"1.1 mm", rosca:"14 × 26.5 mm", hex:"16 mm", grado:"NGK 6 / DENSO 20",
+   desc:"Iridio Laser de equipo original Honda serie R18 (Civic 2006–2011)."},
+  {id:"silzkr7b11",ngk:"SILZKR7B11",denso:"SXU22HCR11S",champion:"—",      tipo:"iridio", gap:"1.0–1.1 mm", rosca:"12 × 26.5 mm", hex:"14 mm", grado:"NGK 7 / DENSO 22",
+   desc:"Iridio de equipo original para motores Hyundai/Kia Gamma y Nu (Elantra, Rio, Sportage)."},
+  {id:"lzkar6ap11",ngk:"LZKAR6AP-11",denso:"—",        champion:"—",       tipo:"iridio", gap:"1.1 mm", rosca:"14 × 26.5 mm", hex:"16 mm", grado:"NGK 6",
+   desc:"Iridio con masa de platino. Equipo original Nissan Tiida / Versa / Qashqai (HR16DE 1ª gen)."},
+  // ------- Motos -------
+  {id:"c7hsa",    ngk:"C7HSA",     denso:"U22FS-U",    champion:"Z9Y",     tipo:"moto",   gap:"0.6–0.7 mm", rosca:"10 × 12.7 mm", hex:"16 mm", grado:"NGK 7 / DENSO 22",
+   desc:"La bujía de moto más vendida de LATAM: motores 110–200cc tipo CG y horizontales."},
+  {id:"cr7hsa",   ngk:"CR7HSA",    denso:"U22FSR-U",   champion:"RZ9Y",    tipo:"moto",   gap:"0.6–0.7 mm", rosca:"10 × 12.7 mm", hex:"16 mm", grado:"NGK 7 / DENSO 22",
+   desc:"Versión con resistor de la C7HSA: obligatoria en motos con inyección o CDI sensible."},
+  {id:"cpr8ea9",  ngk:"CPR8EA-9",  denso:"U24EPR-9",   champion:"—",       tipo:"moto",   gap:"0.9 mm", rosca:"10 × 19 mm", hex:"16 mm", grado:"NGK 8 / DENSO 24",
+   desc:"Equipo original de motos Honda CB/XR 125–190 y similares de rosca larga."},
+  {id:"dpr8ea9",  ngk:"DPR8EA-9",  denso:"X24EPR-U9",  champion:"RA8YC",   tipo:"moto",   gap:"0.9 mm", rosca:"12 × 19 mm", hex:"18 mm", grado:"NGK 8 / DENSO 24",
+   desc:"Rosca 12 mm para motos de media cilindrada (Yamaha YBR, Suzuki EN/GN, ATVs)."}
+];
+
+/* ---------- Base de datos de vehículos (aplicaciones) ---------- */
+const VEHICULOS = [
+  // Chevrolet
+  {marca:"Chevrolet", modelo:"Spark", anos:"2006–2015", motor:"1.0L 8V", bujia:"bkr6e11", cant:4},
+  {marca:"Chevrolet", modelo:"Aveo", anos:"2005–2016", motor:"1.6L 16V", bujia:"bkr6e11", cant:4},
+  {marca:"Chevrolet", modelo:"Optra", anos:"2005–2011", motor:"1.8L 16V", bujia:"bkr6e11", cant:4},
+  {marca:"Chevrolet", modelo:"Corsa", anos:"1997–2008", motor:"1.3 / 1.4 / 1.6L 8V", bujia:"bkr6e", cant:4},
+  {marca:"Chevrolet", modelo:"Silverado / Tahoe", anos:"1999–2013", motor:"4.8 / 5.3 / 6.0L V8 Vortec", bujia:"tr55", cant:8},
+  {marca:"Chevrolet", modelo:"Grand Vitara (Suzuki)", anos:"1999–2008", motor:"2.0L 16V J20A", bujia:"bkr6e11", cant:4},
+  // Toyota
+  {marca:"Toyota", modelo:"Corolla", anos:"2003–2008", motor:"1.8L 1ZZ-FE", bujia:"bkr5eya11", cant:4},
+  {marca:"Toyota", modelo:"Corolla", anos:"2009–2019", motor:"1.8L 2ZR-FE", bujia:"sc20hr11", cant:4},
+  {marca:"Toyota", modelo:"Hilux", anos:"2005–2023", motor:"2.7L 2TR-FE", bujia:"lfr6c11", cant:4},
+  {marca:"Toyota", modelo:"Land Cruiser 'Machito'", anos:"1993–2007", motor:"4.5L 1FZ-FE", bujia:"bkr6eya", cant:6},
+  {marca:"Toyota", modelo:"4Runner", anos:"1996–2002", motor:"3.4L V6 5VZ-FE", bujia:"bkr6eya", cant:6},
+  {marca:"Toyota", modelo:"Terios (Daihatsu)", anos:"2002–2007", motor:"1.3L K3-VE", bujia:"bkr6e11", cant:4},
+  // Ford
+  {marca:"Ford", modelo:"Fiesta / Ka (Rocam)", anos:"2003–2010", motor:"1.6L 8V Rocam", bujia:"bpr6es", cant:4},
+  {marca:"Ford", modelo:"Fiesta / Focus (Sigma)", anos:"2011–2019", motor:"1.6L 16V Duratec", bujia:"bkr6eix11", cant:4},
+  {marca:"Ford", modelo:"Explorer", anos:"1997–2005", motor:"4.0L V6 SOHC", bujia:"tr55", cant:6},
+  // Chery / chinos
+  {marca:"Chery", modelo:"QQ", anos:"2007–2015", motor:"0.8 / 1.1L", bujia:"bkr6e11", cant:3},
+  {marca:"Chery", modelo:"Arauca / X1", anos:"2011–2017", motor:"1.3L SQR473F", bujia:"bkr6e11", cant:4},
+  {marca:"Chery", modelo:"Orinoco", anos:"2011–2017", motor:"1.8L SQR481FC", bujia:"bkr6e11", cant:4},
+  {marca:"Chery", modelo:"Tiggo", anos:"2006–2015", motor:"2.0L / 2.4L", bujia:"bkr6e11", cant:4},
+  // Hyundai
+  {marca:"Hyundai", modelo:"Accent", anos:"1995–2011", motor:"1.3 / 1.5 / 1.6L", bujia:"bkr5e11", cant:4},
+  {marca:"Hyundai", modelo:"Elantra", anos:"1996–2010", motor:"1.6 / 1.8 / 2.0L", bujia:"bkr5e11", cant:4},
+  {marca:"Hyundai", modelo:"Elantra / Accent GDI", anos:"2011–2019", motor:"1.6L Gamma GDI", bujia:"silzkr7b11", cant:4},
+  {marca:"Hyundai", modelo:"Getz", anos:"2003–2010", motor:"1.3 / 1.6L", bujia:"bkr5e11", cant:4},
+  {marca:"Hyundai", modelo:"Tucson", anos:"2005–2010", motor:"2.0L G4GC", bujia:"bkr5e11", cant:4},
+  // Kia
+  {marca:"Kia", modelo:"Rio", anos:"2003–2011", motor:"1.4 / 1.5 / 1.6L", bujia:"bkr5e11", cant:4},
+  {marca:"Kia", modelo:"Picanto", anos:"2005–2016", motor:"1.0 / 1.1L", bujia:"bkr5e11", cant:4},
+  {marca:"Kia", modelo:"Sportage", anos:"2011–2016", motor:"2.0L Nu", bujia:"silzkr7b11", cant:4},
+  // Renault
+  {marca:"Renault", modelo:"Logan / Symbol", anos:"2005–2016", motor:"1.6L 8V K7M", bujia:"bkr6e", cant:4},
+  {marca:"Renault", modelo:"Clio / Kangoo", anos:"2000–2012", motor:"1.6L 8V K7M", bujia:"bkr6e", cant:4},
+  {marca:"Renault", modelo:"Twingo", anos:"1996–2009", motor:"1.2L D7F", bujia:"bpr6es", cant:4},
+  // Volkswagen
+  {marca:"Volkswagen", modelo:"Gol / Parati / Saveiro", anos:"1995–2008", motor:"1.6 / 1.8L EA827", bujia:"buret", cant:4},
+  {marca:"Volkswagen", modelo:"Fox / Polo", anos:"2005–2014", motor:"1.6L 8V EA111", bujia:"bkr6e", cant:4},
+  {marca:"Volkswagen", modelo:"Bora / Jetta", anos:"2000–2010", motor:"2.0L 8V", bujia:"bkr6e", cant:4},
+  // Fiat
+  {marca:"Fiat", modelo:"Palio / Siena / Uno", anos:"2001–2016", motor:"1.3 / 1.4L Fire 8V", bujia:"bkr6ez", cant:4},
+  // Nissan
+  {marca:"Nissan", modelo:"Sentra B13 / B14", anos:"1991–2003", motor:"1.6L GA16DE", bujia:"bkr5e11", cant:4},
+  {marca:"Nissan", modelo:"Sentra B15", anos:"2001–2006", motor:"1.8L QG18DE", bujia:"bkr5e11", cant:4},
+  {marca:"Nissan", modelo:"Tiida / Versa / March", anos:"2007–2019", motor:"1.6L HR16DE", bujia:"lzkar6ap11", cant:4},
+  {marca:"Nissan", modelo:"Frontier D22", anos:"1998–2008", motor:"2.4L KA24DE", bujia:"zfr5f11", cant:4},
+  // Mitsubishi
+  {marca:"Mitsubishi", modelo:"Lancer 'Signo'", anos:"1997–2013", motor:"1.3 / 1.6L 4G13 / 4G18", bujia:"bkr6e11", cant:4},
+  {marca:"Mitsubishi", modelo:"Montero", anos:"1991–2004", motor:"3.0L V6 6G72", bujia:"bpr6es", cant:6},
+  // Honda
+  {marca:"Honda", modelo:"Civic", anos:"2001–2005", motor:"1.7L D17A", bujia:"zfr5f11", cant:4},
+  {marca:"Honda", modelo:"Civic", anos:"2006–2011", motor:"1.8L R18A", bujia:"izfr6k11", cant:4},
+  {marca:"Honda", modelo:"CR-V", anos:"2002–2006", motor:"2.4L K24A", bujia:"izfr6k11", cant:4},
+  // Jeep / Chrysler / Dodge
+  {marca:"Jeep", modelo:"Grand Cherokee / Cherokee", anos:"1993–2004", motor:"4.0L L6", bujia:"bkr5e11", cant:6},
+  {marca:"Chrysler", modelo:"Neon", anos:"1996–2005", motor:"2.0L 16V", bujia:"bkr6e11", cant:4},
+  // Daewoo
+  {marca:"Daewoo", modelo:"Lanos", anos:"1997–2002", motor:"1.5L 8V", bujia:"bkr6e11", cant:4},
+  {marca:"Daewoo", modelo:"Matiz", anos:"1998–2004", motor:"0.8L F8CV", bujia:"bpr6es", cant:3},
+  // Peugeot
+  {marca:"Peugeot", modelo:"206 / 207", anos:"2000–2012", motor:"1.4L TU3", bujia:"bkr6e", cant:4},
+  // Motos
+  {marca:"Motos (genérico)", modelo:"Tipo CG 125–200cc (Bera, Empire, AKT, Italika…)", anos:"—", motor:"Monocilíndrico 4T", bujia:"c7hsa", cant:1},
+  {marca:"Motos (genérico)", modelo:"150–200cc con inyección / CDI", anos:"—", motor:"Monocilíndrico 4T", bujia:"cr7hsa", cant:1},
+  {marca:"Motos (genérico)", modelo:"Honda CB / XR 125–190", anos:"—", motor:"Monocilíndrico 4T", bujia:"cpr8ea9", cant:1},
+  {marca:"Motos (genérico)", modelo:"Yamaha YBR / Suzuki EN-GN 125", anos:"—", motor:"Monocilíndrico 4T", bujia:"dpr8ea9", cant:1}
+];
+
+const TIPO_NOMBRE = {cobre:"Cobre / Níquel", platino:"Platino", iridio:"Iridio", moto:"Moto"};
+
+/* ---------- utilidades ---------- */
+const $ = id => document.getElementById(id);
+const normalizar = s => (s||"").toUpperCase().replace(/[\s\-–_.]/g,"");
+const bujiaPorId = id => BUJIAS.find(b=>b.id===id);
+const vehiculosDeBujia = id => VEHICULOS.filter(v=>v.bujia===id);
+
+/* ---------- navegación ---------- */
+function irA(pantalla){
+  document.querySelectorAll("section.pantalla").forEach(s=>s.classList.toggle("visible", s.id===pantalla));
+  document.querySelectorAll("#navPrincipal button, #navMovil button").forEach(b=>
+    b.classList.toggle("activa", b.dataset.pantalla===pantalla));
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+/* ---------- modos de búsqueda ---------- */
+function cambiarModo(modo){
+  $("modoCodigo").classList.toggle("activa", modo==="codigo");
+  $("modoVehiculo").classList.toggle("activa", modo==="vehiculo");
+  $("formCodigo").style.display = modo==="codigo" ? "" : "none";
+  $("formVehiculo").style.display = modo==="vehiculo" ? "" : "none";
+  $("resultados").innerHTML = "";
+  if(modo==="vehiculo") buscarPorVehiculo();
+}
+
+function probarCodigo(c){ $("inputCodigo").value = c; buscarPorCodigo(); }
+
+/* ---------- render de tarjeta de bujía ---------- */
+function tarjetaBujia(b, marcaResaltada){
+  const apps = vehiculosDeBujia(b.id);
+  const listaApps = apps.slice(0,4).map(v=>`${v.marca} ${v.modelo} ${v.motor}`).join(" · ");
+  const extra = apps.length>4 ? ` <em>y ${apps.length-4} más…</em>` : "";
+  const eq = (marca, valor) => `
+    <div class="equiv ${marca===marcaResaltada?'resaltada':''}">
+      <b>${marca}</b><span>${valor||"—"}</span>
+    </div>`;
+  return `
+  <article class="tarjeta" data-tipo="${b.tipo}">
+    <div class="tarjeta-cab">
+      <h3>${b.ngk!=="—"?b.ngk:b.denso}<small>${b.desc}</small></h3>
+      <span class="chip ${b.tipo}">${TIPO_NOMBRE[b.tipo]}</span>
+    </div>
+    <div class="equivalencias">
+      ${eq("NGK", b.ngk)}${eq("DENSO", b.denso)}${eq("CHAMPION", b.champion)}
+    </div>
+    <div class="specs">
+      <span>Gap: <b>${b.gap}</b></span>
+      <span>Rosca: <b>${b.rosca}</b></span>
+      <span>Hex: <b>${b.hex}</b></span>
+      <span>Grado: <b>${b.grado}</b></span>
+    </div>
+    ${apps.length?`<div class="aplicaciones"><b>Aplicaciones:</b> ${listaApps}${extra}</div>`:""}
+  </article>`;
+}
+
+/* ---------- búsqueda por código ---------- */
+function buscarPorCodigo(){
+  const q = normalizar($("inputCodigo").value);
+  const cont = $("resultados");
+  if(q.length < 2){ cont.innerHTML = ""; return; }
+  const hallados = [];
+  for(const b of BUJIAS){
+    let marca = null;
+    if(normalizar(b.ngk).includes(q)) marca = "NGK";
+    else if(normalizar(b.denso).includes(q)) marca = "DENSO";
+    else if(normalizar(b.champion).includes(q)) marca = "CHAMPION";
+    if(marca) hallados.push({b, marca});
+  }
+  if(!hallados.length){
+    cont.innerHTML = `<div class="sin-resultados">
+      <strong>No encontramos el código “${$("inputCodigo").value.trim()}”</strong>
+      Revisa la escritura (con o sin guiones funciona igual) o consulta en tienda: es posible que tengamos la equivalencia aunque no esté publicada aquí.
+    </div>`;
+    return;
+  }
+  cont.innerHTML = `<p class="contador">${hallados.length} resultado(s) — se muestran las equivalencias en las tres marcas</p>
+    <div class="grid">${hallados.map(h=>tarjetaBujia(h.b, h.marca)).join("")}</div>`;
+}
+
+/* ---------- búsqueda por vehículo ---------- */
+function cargarMarcas(){
+  const marcas = [...new Set(VEHICULOS.map(v=>v.marca))].sort((a,b)=>a.localeCompare(b,"es"));
+  $("selMarca").innerHTML = `<option value="">Todas las marcas</option>` +
+    marcas.map(m=>`<option>${m}</option>`).join("");
+  cargarModelos();
+}
+function cargarModelos(){
+  const marca = $("selMarca").value;
+  const modelos = [...new Set(VEHICULOS.filter(v=>!marca||v.marca===marca).map(v=>v.modelo))]
+    .sort((a,b)=>a.localeCompare(b,"es"));
+  $("selModelo").innerHTML = `<option value="">Todos los modelos</option>` +
+    modelos.map(m=>`<option>${m}</option>`).join("");
+}
+function buscarPorVehiculo(){
+  const marca = $("selMarca").value;
+  const modelo = $("selModelo").value;
+  const q = normalizar($("inputVehiculo").value);
+  let lista = VEHICULOS.filter(v =>
+    (!marca || v.marca===marca) &&
+    (!modelo || v.modelo===modelo) &&
+    (!q || normalizar(v.marca+v.modelo+v.motor+v.anos).includes(q))
+  );
+  const cont = $("resultados");
+  if(!lista.length){
+    cont.innerHTML = `<div class="sin-resultados">
+      <strong>Sin coincidencias</strong>
+      Prueba con otra escritura del modelo o consulta directamente en tienda: trabajamos aplicaciones adicionales bajo pedido.
+    </div>`;
+    return;
+  }
+  cont.innerHTML = `<p class="contador">${lista.length} aplicación(es) encontrada(s)</p>` +
+    lista.map(v=>{
+      const b = bujiaPorId(v.bujia);
+      return `<div class="veh-item">
+        <div class="veh-info">
+          <h3>${v.marca} ${v.modelo}</h3>
+          <p>${v.anos} · Motor ${v.motor} · Requiere <b>${v.cant}</b> bujía(s) · Gap ${b.gap}</p>
+        </div>
+        <div class="veh-plug">
+          <span class="cod"><b>NGK</b>${b.ngk}</span>
+          <span class="cod"><b>DENSO</b>${b.denso}</span>
+          <span class="cod"><b>CHAMPION</b>${b.champion}</span>
+          <button class="btn-mini" onclick="verFicha('${b.id}')">Ver ficha</button>
+        </div>
+      </div>`;
+    }).join("");
+}
+function verFicha(id){
+  const b = bujiaPorId(id);
+  $("resultados").innerHTML = `<p class="contador">Ficha técnica</p><div class="grid">${tarjetaBujia(b)}</div>
+    <p style="margin-top:12px"><button class="btn-mini" onclick="buscarPorVehiculo()">← Volver a resultados</button></p>`;
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+/* ---------- catálogo ---------- */
+function pintarCatalogo(filtro="todos"){
+  const lista = BUJIAS.filter(b=>filtro==="todos"||b.tipo===filtro);
+  $("gridCatalogo").innerHTML = lista.map(b=>tarjetaBujia(b)).join("");
+}
+function filtrarCatalogo(f, btn){
+  document.querySelectorAll("#filtrosCatalogo button").forEach(b=>b.classList.remove("activa"));
+  btn.classList.add("activa");
+  pintarCatalogo(f);
+}
+
+/* ---------- inicio ---------- */
+cargarMarcas();
+pintarCatalogo();
+
+// PWA: registrar service worker para uso sin conexión
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+</script>
+</body>
+</html>

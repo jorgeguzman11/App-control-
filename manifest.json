@@ -1,0 +1,20 @@
+{
+  "name": "ALTYCAR · Catálogo de Bujías",
+  "short_name": "ALTYCAR",
+  "description": "Catálogo de aplicación de bujías NGK, DENSO y Champion. Búsqueda por código y por vehículo para el mercado latinoamericano.",
+  "lang": "es",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFFFF",
+  "theme_color": "#C8102E",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
