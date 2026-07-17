@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+<meta name="description" content="RubisFiao — Control de cuentas por cobrar (fiado) para pequeños negocios. Lleva el fiado por cliente, precios en dólares, tasa a bolívares y recordatorios por WhatsApp. Funciona sin conexión.">
+<meta name="theme-color" content="#0E9E77">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="RubisFiao">
+<title>RubisFiao · Control de fiados</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%20width%3D%22512%22%20height%3D%22512%22%20role%3D%22img%22%20aria-label%3D%22RubisFiao%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2312B487%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230A7D5E%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%3C!--%20receipt%20--%3E%0A%20%20%3Cpath%20fill%3D%22%23ffffff%22%20d%3D%22M170%2096h172a20%2020%200%200%201%2020%2020v268l-30-20-30%2020-30-20-30%2020-30-20-30%2020-32-20V116a20%2020%200%200%201%2020-20z%22%2F%3E%0A%20%20%3Cg%20stroke%3D%22%230A7D5E%22%20stroke-width%3D%2218%22%20stroke-linecap%3D%22round%22%3E%0A%20%20%20%20%3Cline%20x1%3D%22196%22%20y1%3D%22168%22%20x2%3D%22316%22%20y2%3D%22168%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%22196%22%20y1%3D%22216%22%20x2%3D%22316%22%20y2%3D%22216%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%22196%22%20y1%3D%22264%22%20x2%3D%22272%22%20y2%3D%22264%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%20%20%3C!--%20check%20coin%20--%3E%0A%20%20%3Ccircle%20cx%3D%22352%22%20cy%3D%22352%22%20r%3D%2286%22%20fill%3D%22%230A7D5E%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22352%22%20cy%3D%22352%22%20r%3D%2286%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%2210%22%20opacity%3D%220.35%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M318%20352l24%2026%2046-52%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%2226%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3C%2Fsvg%3E%0A" type="image/svg+xml">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%20width%3D%22512%22%20height%3D%22512%22%20role%3D%22img%22%20aria-label%3D%22RubisFiao%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2312B487%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230A7D5E%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%3C!--%20receipt%20--%3E%0A%20%20%3Cpath%20fill%3D%22%23ffffff%22%20d%3D%22M170%2096h172a20%2020%200%200%201%2020%2020v268l-30-20-30%2020-30-20-30%2020-30-20-30%2020-32-20V116a20%2020%200%200%201%2020-20z%22%2F%3E%0A%20%20%3Cg%20stroke%3D%22%230A7D5E%22%20stroke-width%3D%2218%22%20stroke-linecap%3D%22round%22%3E%0A%20%20%20%20%3Cline%20x1%3D%22196%22%20y1%3D%22168%22%20x2%3D%22316%22%20y2%3D%22168%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%22196%22%20y1%3D%22216%22%20x2%3D%22316%22%20y2%3D%22216%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%22196%22%20y1%3D%22264%22%20x2%3D%22272%22%20y2%3D%22264%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%20%20%3C!--%20check%20coin%20--%3E%0A%20%20%3Ccircle%20cx%3D%22352%22%20cy%3D%22352%22%20r%3D%2286%22%20fill%3D%22%230A7D5E%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22352%22%20cy%3D%22352%22%20r%3D%2286%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%2210%22%20opacity%3D%220.35%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M318%20352l24%2026%2046-52%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%2226%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3C%2Fsvg%3E%0A">
+<style>
+  :root{
+    --brand:#0E9E77;
+    --brand-dark:#0A7D5E;
+    --brand-soft:#E6F5EF;
+    --bg:#F4F6F8;
+    --card:#FFFFFF;
+    --ink:#161B22;
+    --muted:#6B7480;
+    --line:#EAECEF;
+    --danger:#E5484D;
+    --danger-soft:#FDECEC;
+    --warn:#C77700;
+    --warn-soft:#FBF0DD;
+    --ok:#0E9E77;
+    --shadow:0 1px 2px rgba(16,24,40,.04), 0 6px 20px rgba(16,24,40,.06);
+    --radius:18px;
+    --radius-sm:12px;
+    --safe-top:env(safe-area-inset-top,0px);
+    --safe-bottom:env(safe-area-inset-bottom,0px);
+    --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --brand:#25B98E;
+      --brand-dark:#1E9E79;
+      --brand-soft:#123028;
+      --bg:#0E1116;
+      --card:#171B21;
+      --ink:#EDEFF2;
+      --muted:#98A1AC;
+      --line:#262B33;
+      --danger:#FF6369;
+      --danger-soft:#331B1C;
+      --warn:#E5A94E;
+      --warn-soft:#33280F;
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;height:100%}
+  body{
+    font-family:var(--font);
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.45;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overscroll-behavior-y:none;
+  }
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+  input{font-family:inherit}
+  ::selection{background:var(--brand-soft)}
+
+  /* ---------- App shell ---------- */
+  #app{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
+  header.top{
+    position:sticky;top:0;z-index:20;
+    padding:calc(var(--safe-top) + 14px) 18px 14px;
+    background:color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter:saturate(180%) blur(14px);
+    -webkit-backdrop-filter:saturate(180%) blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .top-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .brand .logo{width:34px;height:34px;border-radius:10px;flex:none;display:block}
+  .brand h1{font-size:19px;font-weight:800;margin:0;letter-spacing:-.02em;white-space:nowrap}
+  .brand h1 span{color:var(--brand)}
+  .rate-chip{
+    display:flex;align-items:center;gap:6px;
+    background:var(--card);border:1px solid var(--line);
+    padding:7px 11px;border-radius:999px;font-size:13px;font-weight:600;color:var(--ink);
+    box-shadow:var(--shadow);transition:transform .12s ease-out;
+  }
+  .rate-chip:active{transform:scale(.96)}
+  .rate-chip small{color:var(--muted);font-weight:600}
+  .rate-chip .dot{width:7px;height:7px;border-radius:50%;background:var(--brand)}
+
+  main{flex:1;padding:16px 16px calc(120px + var(--safe-bottom));position:relative}
+
+  /* ---------- Summary ---------- */
+  .summary{
+    background:linear-gradient(135deg,var(--brand),var(--brand-dark));
+    color:#fff;border-radius:var(--radius);padding:18px 20px;
+    box-shadow:0 10px 30px rgba(14,158,119,.28);margin-bottom:16px;
+    position:relative;overflow:hidden;
+  }
+  .summary::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.10)}
+  .summary .label{font-size:13px;opacity:.9;font-weight:600;margin:0}
+  .summary .big{font-size:34px;font-weight:800;letter-spacing:-.02em;margin:2px 0 0;line-height:1.1}
+  .summary .big small{font-size:17px;font-weight:700;opacity:.85}
+  .summary .ves{font-size:13.5px;opacity:.92;margin-top:3px;font-weight:600}
+  .summary .split{display:flex;gap:20px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.18)}
+  .summary .split div{flex:1}
+  .summary .split .k{font-size:12px;opacity:.85;font-weight:600}
+  .summary .split .v{font-size:17px;font-weight:800;margin-top:1px}
+  .summary .split .v.alert{color:#FFE0E0}
+
+  /* ---------- Search ---------- */
+  .searchbar{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px;margin-bottom:14px;box-shadow:var(--shadow)}
+  .searchbar svg{flex:none;color:var(--muted)}
+  .searchbar input{border:none;outline:none;background:none;width:100%;font-size:15.5px;color:var(--ink)}
+  .searchbar input::placeholder{color:var(--muted)}
+
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;margin:6px 2px 10px}
+  .section-head h2{font-size:14px;font-weight:700;margin:0;letter-spacing:.01em;text-transform:uppercase;color:var(--muted)}
+  .section-head .count{font-size:13px;color:var(--muted);font-weight:600}
+
+  /* ---------- Client list ---------- */
+  .client-list{display:flex;flex-direction:column;gap:10px}
+  .client{
+    display:flex;align-items:center;gap:13px;background:var(--card);
+    border:1px solid var(--line);border-radius:var(--radius);padding:14px;
+    box-shadow:var(--shadow);text-align:left;width:100%;
+    transition:transform .12s ease-out, background .15s ease;
+  }
+  .client:active{transform:scale(.985);background:color-mix(in srgb,var(--card) 92%, var(--brand-soft))}
+  .avatar{width:44px;height:44px;border-radius:13px;flex:none;display:grid;place-items:center;font-weight:800;font-size:17px;color:#fff;letter-spacing:-.02em}
+  .client .info{flex:1;min-width:0}
+  .client .name{font-weight:700;font-size:16px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .client .sub{font-size:13px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .client .amount{text-align:right;flex:none}
+  .client .amount .u{font-weight:800;font-size:16px;letter-spacing:-.01em}
+  .client .amount .b{font-size:12px;color:var(--muted);font-weight:600;margin-top:1px}
+  .client.settled .amount .u{color:var(--muted)}
+  .badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-top:4px}
+  .badge.overdue{background:var(--danger-soft);color:var(--danger)}
+  .badge.paid{background:var(--brand-soft);color:var(--brand)}
+
+  /* ---------- Empty ---------- */
+  .empty{text-align:center;padding:52px 24px;color:var(--muted)}
+  .empty .ico{width:66px;height:66px;margin:0 auto 14px;border-radius:20px;background:var(--brand-soft);display:grid;place-items:center;color:var(--brand)}
+  .empty h3{color:var(--ink);font-size:17px;margin:0 0 5px;font-weight:700}
+  .empty p{margin:0;font-size:14.5px;max-width:280px;margin-inline:auto}
+
+  /* ---------- FAB ---------- */
+  .fab{
+    position:fixed;left:50%;transform:translateX(-50%);
+    bottom:calc(20px + var(--safe-bottom));z-index:30;
+    display:flex;align-items:center;gap:9px;
+    background:var(--brand);color:#fff;font-weight:700;font-size:15.5px;
+    padding:15px 24px;border-radius:999px;
+    box-shadow:0 8px 24px rgba(14,158,119,.42);
+    transition:transform .12s ease-out;
+  }
+  .fab:active{transform:translateX(-50%) scale(.95)}
+  .fab svg{flex:none}
+
+  /* ---------- Detail view ---------- */
+  .view{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .28s cubic-bezier(.32,.72,0,1);will-change:transform}
+  .view.open{transform:translateX(0)}
+  .view .vbody{max-width:560px;width:100%;margin:0 auto;flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 16px calc(28px + var(--safe-bottom))}
+  .vhead{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:calc(var(--safe-top) + 12px) 14px 12px}
+  .vhead-in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:10px}
+  .back{display:flex;align-items:center;gap:4px;color:var(--brand);font-weight:600;font-size:16px;padding:6px 6px 6px 2px;border-radius:10px;transition:opacity .12s}
+  .back:active{opacity:.5}
+  .vhead .vtitle{flex:1;min-width:0}
+  .vhead .vtitle .n{font-weight:800;font-size:17px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .vhead .vtitle .p{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .icon-btn{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:var(--muted);flex:none;transition:background .15s,transform .12s}
+  .icon-btn:active{transform:scale(.9);background:var(--line)}
+
+  .client-total{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);margin-bottom:14px}
+  .client-total .k{font-size:13px;color:var(--muted);font-weight:600}
+  .client-total .u{font-size:29px;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-top:1px}
+  .client-total .b{font-size:14px;color:var(--muted);font-weight:600}
+  .client-total.done .u{color:var(--brand)}
+
+  .wa-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;background:#25D366;color:#062e16;font-weight:800;font-size:15.5px;padding:14px;border-radius:14px;margin-bottom:16px;box-shadow:0 6px 18px rgba(37,211,102,.28);transition:transform .12s ease-out,opacity .15s}
+  .wa-btn:active{transform:scale(.98)}
+  .wa-btn:disabled{background:var(--line);color:var(--muted);box-shadow:none}
+
+  .acc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 15px;box-shadow:var(--shadow);margin-bottom:10px;position:relative;overflow:hidden}
+  .acc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--brand)}
+  .acc.paid::before{background:var(--brand)}
+  .acc.overdue::before{background:var(--danger)}
+  .acc.partial::before{background:var(--warn)}
+  .acc-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+  .acc .prod{font-weight:700;font-size:16px;letter-spacing:-.01em;padding-left:8px}
+  .acc .money{text-align:right;flex:none}
+  .acc .money .u{font-weight:800;font-size:16px}
+  .acc .money .b{font-size:12px;color:var(--muted);font-weight:600;margin-top:1px}
+  .acc .meta{display:flex;align-items:center;gap:8px;margin:9px 0 0;padding-left:8px;flex-wrap:wrap}
+  .pill{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;display:inline-flex;align-items:center;gap:5px}
+  .pill.due{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+  .pill.overdue{background:var(--danger-soft);color:var(--danger)}
+  .pill.today{background:var(--warn-soft);color:var(--warn)}
+  .pill.paid{background:var(--brand-soft);color:var(--brand)}
+  .pill.partial{background:var(--warn-soft);color:var(--warn)}
+  .acc .paidinfo{font-size:12.5px;color:var(--muted);padding-left:8px;margin-top:7px}
+  .acc-actions{display:flex;gap:8px;margin-top:12px;padding-left:8px}
+  .btn-sm{flex:1;text-align:center;font-size:13.5px;font-weight:700;padding:10px;border-radius:11px;transition:transform .12s ease-out,background .15s}
+  .btn-sm:active{transform:scale(.97)}
+  .btn-sm.pay{background:var(--brand);color:#fff}
+  .btn-sm.abono{background:var(--brand-soft);color:var(--brand-dark)}
+  .btn-sm.undo{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+  .btn-sm.del{background:var(--danger-soft);color:var(--danger);flex:none;padding:10px 14px}
+
+  /* ---------- Modal ---------- */
+  .scrim{position:fixed;inset:0;z-index:50;background:rgba(16,24,40,.42);opacity:0;pointer-events:none;transition:opacity .22s ease}
+  .scrim.open{opacity:1;pointer-events:auto}
+  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--card);border-radius:22px 22px 0 0;padding:8px 18px calc(20px + var(--safe-bottom));max-width:560px;margin:0 auto;transform:translateY(100%);transition:transform .30s cubic-bezier(.32,.72,0,1);will-change:transform;max-height:92vh;overflow-y:auto}
+  .sheet.open{transform:translateY(0)}
+  .grabber{width:38px;height:4px;border-radius:999px;background:var(--line);margin:6px auto 14px}
+  .sheet h3{margin:0 0 16px;font-size:19px;font-weight:800;letter-spacing:-.02em}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px;padding-left:2px}
+  .field .hint{font-size:12px;color:var(--muted);font-weight:500;margin-top:5px;padding-left:2px}
+  .input{width:100%;background:var(--bg);border:1.5px solid var(--line);border-radius:13px;padding:13px 14px;font-size:16px;color:var(--ink);outline:none;transition:border-color .15s,background .15s}
+  .input:focus{border-color:var(--brand);background:var(--card)}
+  .input-money{display:flex;align-items:center;background:var(--bg);border:1.5px solid var(--line);border-radius:13px;padding:0 14px;transition:border-color .15s}
+  .input-money:focus-within{border-color:var(--brand)}
+  .input-money .cur{font-weight:800;color:var(--muted);font-size:16px}
+  .input-money input{flex:1;border:none;background:none;outline:none;padding:13px 8px;font-size:16px;color:var(--ink)}
+  .conv{font-size:13px;color:var(--brand-dark);font-weight:700;margin-top:7px;padding-left:2px;min-height:16px}
+  .row2{display:flex;gap:10px}
+  .row2 .field{flex:1}
+  .quick-dates{display:flex;gap:7px;margin-top:8px;flex-wrap:wrap}
+  .qd{font-size:12.5px;font-weight:700;padding:7px 11px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--muted);transition:transform .12s ease-out,background .15s,color .15s}
+  .qd:active{transform:scale(.94)}
+  .qd.on{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-dark)}
+  .btn-primary{width:100%;background:var(--brand);color:#fff;font-weight:800;font-size:16px;padding:15px;border-radius:14px;margin-top:6px;transition:transform .12s ease-out,opacity .15s}
+  .btn-primary:active{transform:scale(.985)}
+  .btn-primary:disabled{opacity:.45}
+  .btn-ghost{width:100%;background:none;color:var(--muted);font-weight:600;font-size:15px;padding:13px;margin-top:2px}
+
+  /* new-account item rows inside add modal */
+  .toast{position:fixed;left:50%;bottom:calc(96px + var(--safe-bottom));transform:translateX(-50%) translateY(20px);z-index:80;background:var(--ink);color:var(--bg);font-size:14px;font-weight:600;padding:11px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  .client,.acc{animation:fadeUp .28s ease-out both}
+  @media (prefers-reduced-motion: reduce){
+    *{transition-duration:.01ms!important;animation-duration:.01ms!important}
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="top-row">
+      <div class="brand">
+        <img class="logo" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%20width%3D%22512%22%20height%3D%22512%22%20role%3D%22img%22%20aria-label%3D%22RubisFiao%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2312B487%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230A7D5E%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%3C!--%20receipt%20--%3E%0A%20%20%3Cpath%20fill%3D%22%23ffffff%22%20d%3D%22M170%2096h172a20%2020%200%200%201%2020%2020v268l-30-20-30%2020-30-20-30%2020-30-20-30%2020-32-20V116a20%2020%200%200%201%2020-20z%22%2F%3E%0A%20%20%3Cg%20stroke%3D%22%230A7D5E%22%20stroke-width%3D%2218%22%20stroke-linecap%3D%22round%22%3E%0A%20%20%20%20%3Cline%20x1%3D%22196%22%20y1%3D%22168%22%20x2%3D%22316%22%20y2%3D%22168%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%22196%22%20y1%3D%22216%22%20x2%3D%22316%22%20y2%3D%22216%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%22196%22%20y1%3D%22264%22%20x2%3D%22272%22%20y2%3D%22264%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%20%20%3C!--%20check%20coin%20--%3E%0A%20%20%3Ccircle%20cx%3D%22352%22%20cy%3D%22352%22%20r%3D%2286%22%20fill%3D%22%230A7D5E%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22352%22%20cy%3D%22352%22%20r%3D%2286%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%2210%22%20opacity%3D%220.35%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M318%20352l24%2026%2046-52%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%2226%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3C%2Fsvg%3E%0A" alt="">
+        <h1>Rubis<span>Fiao</span></h1>
+      </div>
+      <button class="rate-chip" id="rateChip" aria-label="Editar tasa de cambio">
+        <span class="dot"></span>
+        <span id="rateVal">—</span>
+        <small>Bs/$</small>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="summary" id="summary">
+      <p class="label">Total por cobrar</p>
+      <p class="big"><small>$</small><span id="sumUsd">0</span></p>
+      <p class="ves" id="sumVes">Bs 0</p>
+      <div class="split">
+        <div><div class="k">Vencido</div><div class="v alert" id="sumOverdue">$0</div></div>
+        <div><div class="k">Clientes con deuda</div><div class="v" id="sumClients">0</div></div>
+      </div>
+    </section>
+
+    <div class="searchbar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="search" type="text" inputmode="search" placeholder="Buscar cliente…" autocomplete="off">
+    </div>
+
+    <div class="section-head">
+      <h2>Clientes</h2>
+      <span class="count" id="clientCount"></span>
+    </div>
+    <div class="client-list" id="clientList"></div>
+  </main>
+
+  <button class="fab" id="addClientFab">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+    Nuevo cliente
+  </button>
+</div>
+
+<!-- Client detail -->
+<div class="view" id="detailView">
+  <div class="vhead">
+    <div class="vhead-in">
+      <button class="back" id="detailBack">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        Atrás
+      </button>
+      <div class="vtitle">
+        <div class="n" id="dName"></div>
+        <div class="p" id="dPhone"></div>
+      </div>
+      <button class="icon-btn" id="editClientBtn" aria-label="Editar cliente">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="vbody" id="detailBody"></div>
+</div>
+
+<!-- Modal scrim + sheet -->
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet"></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+(function(){
+  /* ---------------- Storage ---------------- */
+  const KEY = "rubisfiao.v1";
+  const DEFAULT = { rate: 0, clients: [], accounts: [] };
+  let db = load();
+
+  function load(){
+    try{
+      const raw = localStorage.getItem(KEY);
+      if(!raw) return structuredClone(DEFAULT);
+      const d = JSON.parse(raw);
+      return Object.assign(structuredClone(DEFAULT), d);
+    }catch(e){ return structuredClone(DEFAULT); }
+  }
+  function save(){ localStorage.setItem(KEY, JSON.stringify(db)); }
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+
+  /* ---------------- Helpers ---------------- */
+  const $ = s => document.querySelector(s);
+  const el = (t,c)=>{const e=document.createElement(t); if(c) e.className=c; return e;};
+  const esc = s => (s||"").replace(/[&<>"']/g, m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+
+  function fmtUsd(n){
+    n = +n || 0;
+    return n.toLocaleString("es-VE",{minimumFractionDigits:2,maximumFractionDigits:2});
+  }
+  function fmtVes(n){
+    n = +n || 0;
+    return "Bs " + n.toLocaleString("es-VE",{minimumFractionDigits:2,maximumFractionDigits:2});
+  }
+  function ves(usd){ return (+usd||0) * (+db.rate||0); }
+
+  function todayStr(){
+    const d = new Date(); d.setHours(0,0,0,0);
+    return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  }
+  function parseDate(s){ if(!s) return null; const [y,m,d]=s.split("-").map(Number); const dt=new Date(y,m-1,d); dt.setHours(0,0,0,0); return dt; }
+  function daysDiff(dateStr){ // due - today, in days
+    const due = parseDate(dateStr); if(!due) return null;
+    const t = parseDate(todayStr());
+    return Math.round((due - t)/86400000);
+  }
+  function fmtDateShort(s){
+    const d = parseDate(s); if(!d) return "";
+    return String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0")+"/"+d.getFullYear();
+  }
+  function dueLabel(s){
+    const n = daysDiff(s);
+    if(n===null) return "Sin fecha";
+    if(n<0) return "Vencida hace "+Math.abs(n)+(Math.abs(n)===1?" día":" días");
+    if(n===0) return "Vence hoy";
+    if(n===1) return "Vence mañana";
+    return "Vence en "+n+" días";
+  }
+
+  const PALETTE = ["#0E9E77","#3B82F6","#8B5CF6","#EC4899","#F59E0B","#EF4444","#14B8A6","#6366F1","#D946EF","#0EA5E9"];
+  function colorFor(id){ let h=0; for(const c of id) h=(h*31+c.charCodeAt(0))>>>0; return PALETTE[h%PALETTE.length]; }
+  function initials(name){
+    const p = (name||"").trim().split(/\s+/);
+    return ((p[0]?.[0]||"")+(p[1]?.[0]||"")).toUpperCase() || "?";
+  }
+
+  /* account computed values */
+  function accPaid(a){ return (a.payments||[]).reduce((s,p)=>s+(+p.usd||0),0); }
+  function accRemaining(a){ return Math.max(0, (+a.amountUsd||0) - accPaid(a)); }
+  function accSettled(a){ return accRemaining(a) <= 0.0001; }
+  function accStatus(a){
+    if(accSettled(a)) return "paid";
+    const n = daysDiff(a.dueDate);
+    if(accPaid(a) > 0.0001) return "partial";
+    if(n!==null && n<0) return "overdue";
+    return "pending";
+  }
+  function clientBalance(cid){
+    return db.accounts.filter(a=>a.clientId===cid).reduce((s,a)=>s+accRemaining(a),0);
+  }
+  function clientOverdue(cid){
+    return db.accounts.filter(a=>a.clientId===cid && !accSettled(a) && daysDiff(a.dueDate)<0).length;
+  }
+
+  /* ---------------- Toast ---------------- */
+  let toastT;
+  function toast(msg){
+    const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastT); toastT = setTimeout(()=>t.classList.remove("show"), 2200);
+  }
+
+  /* ---------------- Render: summary + list ---------------- */
+  function renderSummary(){
+    let total=0, overdue=0; const withDebt = new Set();
+    for(const a of db.accounts){
+      const r = accRemaining(a);
+      if(r>0.0001){ total+=r; withDebt.add(a.clientId); if(daysDiff(a.dueDate)<0) overdue+=r; }
+    }
+    $("#sumUsd").textContent = fmtUsd(total);
+    $("#sumVes").textContent = db.rate>0 ? fmtVes(ves(total)) : "Configura la tasa de cambio";
+    $("#sumOverdue").textContent = "$"+fmtUsd(overdue);
+    $("#sumClients").textContent = withDebt.size;
+    $("#rateVal").textContent = db.rate>0 ? (+db.rate).toLocaleString("es-VE",{maximumFractionDigits:2}) : "Tasa";
+  }
+
+  let searchTerm = "";
+  function renderList(){
+    const list = $("#clientList"); list.innerHTML="";
+    const term = searchTerm.trim().toLowerCase();
+    let clients = db.clients.slice().map(c=>({...c, bal:clientBalance(c.id), overdue:clientOverdue(c.id)}));
+    if(term) clients = clients.filter(c=> c.name.toLowerCase().includes(term) || (c.phone||"").includes(term));
+    // sort: has debt first, then overdue first, then by balance desc, then name
+    clients.sort((a,b)=>{
+      if((b.bal>0)-(a.bal>0)) return (b.bal>0)-(a.bal>0);
+      if(b.overdue-a.overdue) return b.overdue-a.overdue;
+      if(b.bal-a.bal) return b.bal-a.bal;
+      return a.name.localeCompare(b.name);
+    });
+
+    $("#clientCount").textContent = db.clients.length ? db.clients.length+(db.clients.length===1?" cliente":" clientes") : "";
+
+    if(!db.clients.length){
+      list.appendChild(emptyState("wallet","Aún no hay clientes","Toca «Nuevo cliente» para registrar tu primer fiado y empezar a llevar el control."));
+      return;
+    }
+    if(!clients.length){
+      list.appendChild(emptyState("search","Sin resultados","No encontramos ningún cliente con «"+esc(searchTerm)+"»."));
+      return;
+    }
+
+    for(const c of clients){
+      const settled = c.bal<=0.0001;
+      const card = el("button","client"+(settled?" settled":""));
+      card.innerHTML = `
+        <div class="avatar" style="background:${colorFor(c.id)}">${esc(initials(c.name))}</div>
+        <div class="info">
+          <div class="name">${esc(c.name)}</div>
+          <div class="sub">${c.phone?esc(c.phone):"Sin teléfono"}</div>
+          ${c.overdue?`<span class="badge overdue">${c.overdue} vencida${c.overdue>1?"s":""}</span>`:(settled?`<span class="badge paid">Al día</span>`:"")}
+        </div>
+        <div class="amount">
+          <div class="u">${settled?"$0":"$"+fmtUsd(c.bal)}</div>
+          <div class="b">${db.rate>0&&!settled?fmtVes(ves(c.bal)):(settled?"Sin deuda":"")}</div>
+        </div>`;
+      card.addEventListener("click",()=>openDetail(c.id));
+      list.appendChild(card);
+    }
+  }
+
+  function emptyState(icon,title,text){
+    const icons = {
+      wallet:'<path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2"/><path d="M21 12a2 2 0 0 0-2-2h-4a2 2 0 0 0 0 4h4a2 2 0 0 0 2-2Z"/>',
+      search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+      receipt:'<path d="M4 2v20l3-2 3 2 3-2 3 2 3-2 1 1V2l-1 1-3-2-3 2-3-2-3 2-3-2Z"/><path d="M8 7h8M8 11h8M8 15h5"/>'
+    };
+    const e = el("div","empty");
+    e.innerHTML = `<div class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icons[icon]}</svg></div>
+      <h3>${esc(title)}</h3><p>${text}</p>`;
+    return e;
+  }
+
+  function renderHome(){ renderSummary(); renderList(); }
+
+  /* ---------------- Detail view ---------------- */
+  let currentClient = null;
+  function openDetail(cid){
+    currentClient = cid;
+    renderDetail();
+    $("#detailView").classList.add("open");
+    document.body.style.overflow="hidden";
+    history.pushState({view:"detail"},"");
+  }
+  function closeDetail(){
+    $("#detailView").classList.remove("open");
+    document.body.style.overflow="";
+    currentClient=null;
+  }
+  function renderDetail(){
+    const c = db.clients.find(x=>x.id===currentClient);
+    if(!c){ closeDetail(); return; }
+    $("#dName").textContent = c.name;
+    $("#dPhone").textContent = c.phone || "Sin teléfono";
+    const body = $("#detailBody"); body.innerHTML="";
+
+    const accs = db.accounts.filter(a=>a.clientId===c.id)
+      .sort((a,b)=>{
+        const sa=accSettled(a), sb=accSettled(b);
+        if(sa!==sb) return sa-sb; // pending first
+        const da=daysDiff(a.dueDate)??9e9, dbb=daysDiff(b.dueDate)??9e9;
+        if(!sa) return da-dbb; // pending: soonest/overdue first
+        return (b.paidAt||"").localeCompare(a.paidAt||""); // paid: recent first
+      });
+
+    const bal = clientBalance(c.id);
+    const done = bal<=0.0001;
+    const tot = el("div","client-total"+(done?" done":""));
+    tot.innerHTML = `<div class="k">${done?"Cuenta saldada":"Debe en total"}</div>
+      <div class="u">$${fmtUsd(bal)}</div>
+      <div class="b">${db.rate>0 ? fmtVes(ves(bal)) : "Configura la tasa para ver en Bs"}</div>`;
+    body.appendChild(tot);
+
+    const pending = accs.filter(a=>!accSettled(a));
+    const wa = el("button","wa-btn");
+    wa.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9.9-2.2.2-.2.5-.3.6-.3h.5c.2 0 .4 0 .6.5.2.5.7 1.8.8 1.9.1.1.1.3 0 .5l-.3.5c-.1.1-.3.3-.4.4-.1.1-.3.3-.1.5.1.3.7 1.1 1.4 1.8.9.8 1.7 1.1 2 1.2.2.1.4.1.5-.1.1-.2.6-.7.8-.9.1-.2.3-.2.5-.1l1.7.8c.5.2.8.4.9.5.1.2.1.7-.1 1.3Z"/></svg>
+      ${pending.length?`Recordar por WhatsApp`:`Sin deudas que recordar`}`;
+    wa.disabled = !pending.length;
+    wa.addEventListener("click",()=>sendWhatsApp(c));
+    body.appendChild(wa);
+
+    // add account button
+    const addBtn = el("button","btn-primary");
+    addBtn.textContent = "＋  Cargar nueva cuenta";
+    addBtn.style.marginBottom="16px";
+    addBtn.addEventListener("click",()=>openAccountSheet(c.id));
+    body.appendChild(addBtn);
+
+    if(!accs.length){
+      body.appendChild(emptyState("receipt","Sin cuentas","Este cliente no tiene fiados registrados. Carga la primera cuenta con el botón de arriba."));
+      return;
+    }
+
+    for(const a of accs) body.appendChild(accCard(a));
+  }
+
+  function accCard(a){
+    const status = accStatus(a);
+    const rem = accRemaining(a);
+    const paid = accPaid(a);
+    const card = el("div","acc "+status);
+    const n = daysDiff(a.dueDate);
+    let pillCls="due", pillTxt=dueLabel(a.dueDate), pillIco="";
+    if(status==="paid"){ pillCls="paid"; pillTxt="Pagada"; }
+    else if(status==="partial"){ pillCls="partial"; pillTxt="Abonado $"+fmtUsd(paid); }
+    else if(n!==null && n<0){ pillCls="overdue"; }
+    else if(n===0){ pillCls="today"; }
+
+    card.innerHTML = `
+      <div class="acc-top">
+        <div class="prod">${esc(a.product)}</div>
+        <div class="money">
+          <div class="u">$${fmtUsd(accSettled(a)?a.amountUsd:rem)}</div>
+          <div class="b">${db.rate>0?fmtVes(ves(accSettled(a)?a.amountUsd:rem)):""}</div>
+        </div>
+      </div>
+      <div class="meta">
+        <span class="pill ${pillCls}">${esc(pillTxt)}</span>
+        ${a.dueDate?`<span class="pill due">${fmtDateShort(a.dueDate)}</span>`:""}
+      </div>
+      ${paid>0 && !accSettled(a) ? `<div class="paidinfo">Abonado $${fmtUsd(paid)} de $${fmtUsd(a.amountUsd)} · falta $${fmtUsd(rem)}</div>`:""}
+      ${accSettled(a) && a.paidAt ? `<div class="paidinfo">Pagada el ${fmtDateShort(a.paidAt)}</div>`:""}
+    `;
+    const actions = el("div","acc-actions");
+    if(!accSettled(a)){
+      const pay = el("button","btn-sm pay"); pay.textContent="Saldar";
+      pay.addEventListener("click",()=>settleAccount(a.id));
+      const ab = el("button","btn-sm abono"); ab.textContent="Abonar";
+      ab.addEventListener("click",()=>openAbonoSheet(a.id));
+      actions.append(pay, ab);
+    }else{
+      const undo = el("button","btn-sm undo"); undo.textContent="Reabrir";
+      undo.addEventListener("click",()=>reopenAccount(a.id));
+      actions.append(undo);
+    }
+    const del = el("button","btn-sm del");
+    del.innerHTML=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m2 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg>`;
+    del.addEventListener("click",()=>deleteAccount(a.id));
+    actions.append(del);
+    card.appendChild(actions);
+    return card;
+  }
+
+  /* ---------------- Account actions ---------------- */
+  function settleAccount(id){
+    const a = db.accounts.find(x=>x.id===id); if(!a) return;
+    const rem = accRemaining(a);
+    (a.payments = a.payments||[]).push({usd:rem, date:todayStr()});
+    a.paidAt = todayStr();
+    save(); renderDetail(); renderHome(); toast("Cuenta saldada ✓");
+  }
+  function reopenAccount(id){
+    const a = db.accounts.find(x=>x.id===id); if(!a) return;
+    a.payments=[]; a.paidAt=null;
+    save(); renderDetail(); renderHome(); toast("Cuenta reabierta");
+  }
+  function deleteAccount(id){
+    const a = db.accounts.find(x=>x.id===id); if(!a) return;
+    if(!confirm(`¿Eliminar la cuenta «${a.product}»? Esta acción no se puede deshacer.`)) return;
+    db.accounts = db.accounts.filter(x=>x.id!==id);
+    save(); renderDetail(); renderHome(); toast("Cuenta eliminada");
+  }
+
+  /* ---------------- WhatsApp ---------------- */
+  function sendWhatsApp(c){
+    const pend = db.accounts.filter(a=>a.clientId===c.id && !accSettled(a))
+      .sort((a,b)=>(daysDiff(a.dueDate)??9e9)-(daysDiff(b.dueDate)??9e9));
+    if(!pend.length){ toast("No hay deudas pendientes"); return; }
+    let total=0;
+    const lines = pend.map(a=>{
+      const r = accRemaining(a); total+=r;
+      let due = a.dueDate ? ` (vence ${fmtDateShort(a.dueDate)})` : "";
+      if(daysDiff(a.dueDate)<0) due = ` (VENCIDA desde ${fmtDateShort(a.dueDate)})`;
+      const bs = db.rate>0 ? ` = ${fmtVes(ves(r))}` : "";
+      return `• ${a.product}: $${fmtUsd(r)}${bs}${due}`;
+    });
+    const totBs = db.rate>0 ? `\nTotal en bolívares: ${fmtVes(ves(total))} (tasa ${(+db.rate).toLocaleString("es-VE",{maximumFractionDigits:2})} Bs/$)` : "";
+    const msg =
+`Hola ${c.name}, ¡buen día! 👋
+Te recuerdo con cariño tu cuenta pendiente en RubisFiao:
+
+${lines.join("\n")}
+
+Total a pagar: $${fmtUsd(total)}${totBs}
+
+Cuando puedas, me avisas para coordinar el pago. ¡Gracias! 🙏`;
+
+    const num = (c.phone||"").replace(/[^\d]/g,"");
+    if(!num){
+      openClientSheet(c.id, "Agrega el número de teléfono para enviar el recordatorio por WhatsApp.");
+      return;
+    }
+    const url = `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
+    window.open(url, "_blank");
+  }
+
+  /* ---------------- Sheets (modals) ---------------- */
+  const scrim = $("#scrim"), sheet = $("#sheet");
+  let sheetOpen = false;
+  function openSheet(html){
+    sheet.innerHTML = `<div class="grabber"></div>` + html;
+    scrim.classList.add("open"); sheet.classList.add("open");
+    sheetOpen = true;
+    history.pushState({view:"sheet"},"");
+    const f = sheet.querySelector("input,textarea,select");
+    if(f) setTimeout(()=>f.focus(),120);
+  }
+  function closeSheet(){
+    scrim.classList.remove("open"); sheet.classList.remove("open"); sheetOpen=false;
+  }
+  scrim.addEventListener("click",()=>{ if(sheetOpen) history.back(); });
+
+  /* Client add / edit */
+  function openClientSheet(cid, note){
+    const c = cid ? db.clients.find(x=>x.id===cid) : null;
+    openSheet(`
+      <h3>${c?"Editar cliente":"Nuevo cliente"}</h3>
+      ${note?`<div class="field"><div class="hint" style="color:var(--warn)">${esc(note)}</div></div>`:""}
+      <div class="field">
+        <label>Nombre del cliente</label>
+        <input class="input" id="cName" type="text" placeholder="Ej: María Pérez" value="${c?esc(c.name):""}" autocomplete="off">
+      </div>
+      <div class="field">
+        <label>Teléfono (WhatsApp)</label>
+        <input class="input" id="cPhone" type="tel" inputmode="tel" placeholder="Ej: +58 412 1234567" value="${c?esc(c.phone||""):""}">
+        <div class="hint">Incluye el código de país (58 para Venezuela) para el recordatorio.</div>
+      </div>
+      <button class="btn-primary" id="saveClient">${c?"Guardar cambios":"Agregar cliente"}</button>
+      ${c?`<button class="btn-ghost" id="delClient" style="color:var(--danger)">Eliminar cliente y sus cuentas</button>`:""}
+    `);
+    $("#saveClient").addEventListener("click",()=>{
+      const name = $("#cName").value.trim();
+      const phone = $("#cPhone").value.trim();
+      if(!name){ $("#cName").focus(); toast("Escribe el nombre"); return; }
+      if(c){ c.name=name; c.phone=phone; toast("Cliente actualizado"); }
+      else { const nc={id:uid(),name,phone}; db.clients.push(nc); }
+      save();
+      history.back();
+      if(c){ renderDetail(); }
+      renderHome();
+    });
+    const del = $("#delClient");
+    if(del) del.addEventListener("click",()=>{
+      if(!confirm(`¿Eliminar a ${c.name} y todas sus cuentas?`)) return;
+      db.clients = db.clients.filter(x=>x.id!==c.id);
+      db.accounts = db.accounts.filter(a=>a.clientId!==c.id);
+      save(); history.back(); closeDetail(); renderHome(); toast("Cliente eliminado");
+    });
+  }
+
+  /* Account add */
+  function openAccountSheet(cid){
+    const t = todayStr();
+    openSheet(`
+      <h3>Cargar cuenta</h3>
+      <div class="field">
+        <label>Producto o concepto</label>
+        <input class="input" id="aProd" type="text" placeholder="Ej: 2 kg de queso, corte de pelo…" autocomplete="off">
+      </div>
+      <div class="field">
+        <label>Precio en dólares</label>
+        <div class="input-money">
+          <span class="cur">$</span>
+          <input id="aAmt" type="number" inputmode="decimal" placeholder="0.00" min="0" step="0.01">
+        </div>
+        <div class="conv" id="aConv"></div>
+      </div>
+      <div class="field">
+        <label>Fecha de vencimiento</label>
+        <input class="input" id="aDue" type="date" value="${t}" min="${t.slice(0,4)-1}-01-01">
+        <div class="quick-dates" id="qd">
+          <button class="qd" data-d="0">Hoy</button>
+          <button class="qd" data-d="7">1 semana</button>
+          <button class="qd" data-d="15">15 días</button>
+          <button class="qd" data-d="30">30 días</button>
+        </div>
+      </div>
+      <button class="btn-primary" id="saveAcc">Guardar cuenta</button>
+    `);
+    const amt = $("#aAmt"), conv = $("#aConv"), due = $("#aDue");
+    function upd(){
+      const v = parseFloat(amt.value)||0;
+      conv.textContent = (v>0 && db.rate>0) ? "≈ "+fmtVes(v*db.rate)+" a la tasa actual" : (v>0 && !db.rate ? "Configura la tasa para ver el monto en Bs" : "");
+    }
+    amt.addEventListener("input",upd);
+    $("#qd").addEventListener("click",e=>{
+      const b = e.target.closest(".qd"); if(!b) return;
+      const d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()+ +b.dataset.d);
+      due.value = d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+      $("#qd").querySelectorAll(".qd").forEach(x=>x.classList.remove("on"));
+      b.classList.add("on");
+    });
+    $("#saveAcc").addEventListener("click",()=>{
+      const product = $("#aProd").value.trim();
+      const amountUsd = parseFloat(amt.value);
+      if(!product){ $("#aProd").focus(); toast("Escribe el producto"); return; }
+      if(!(amountUsd>0)){ amt.focus(); toast("Escribe un precio válido"); return; }
+      db.accounts.push({ id:uid(), clientId:cid, product, amountUsd:+amountUsd.toFixed(2), dueDate:due.value||null, createdAt:todayStr(), payments:[], paidAt:null });
+      save(); history.back(); renderDetail(); renderHome(); toast("Cuenta cargada ✓");
+    });
+  }
+
+  /* Abono (partial payment) */
+  function openAbonoSheet(id){
+    const a = db.accounts.find(x=>x.id===id); if(!a) return;
+    const rem = accRemaining(a);
+    openSheet(`
+      <h3>Registrar abono</h3>
+      <div class="field"><div class="hint">${esc(a.product)} · falta $${fmtUsd(rem)}</div></div>
+      <div class="field">
+        <label>Monto del abono (dólares)</label>
+        <div class="input-money"><span class="cur">$</span>
+          <input id="abAmt" type="number" inputmode="decimal" placeholder="0.00" min="0" max="${rem}" step="0.01">
+        </div>
+        <div class="conv" id="abConv"></div>
+      </div>
+      <button class="btn-primary" id="saveAb">Guardar abono</button>
+      <button class="btn-ghost" id="payAll">Saldar todo ($${fmtUsd(rem)})</button>
+    `);
+    const amt=$("#abAmt");
+    amt.addEventListener("input",()=>{
+      const v=parseFloat(amt.value)||0;
+      $("#abConv").textContent = (v>0&&db.rate>0)?"≈ "+fmtVes(v*db.rate):"";
+    });
+    $("#saveAb").addEventListener("click",()=>{
+      let v = parseFloat(amt.value);
+      if(!(v>0)){ amt.focus(); toast("Escribe un monto"); return; }
+      v = Math.min(v, rem);
+      (a.payments=a.payments||[]).push({usd:+v.toFixed(2), date:todayStr()});
+      if(accSettled(a)) a.paidAt=todayStr();
+      save(); history.back(); renderDetail(); renderHome(); toast("Abono registrado ✓");
+    });
+    $("#payAll").addEventListener("click",()=>{ history.back(); settleAccount(id); });
+  }
+
+  /* Rate */
+  function openRateSheet(){
+    openSheet(`
+      <h3>Tasa de cambio</h3>
+      <div class="field">
+        <label>Bolívares por dólar (Bs/$)</label>
+        <div class="input-money"><span class="cur">Bs</span>
+          <input id="rInp" type="number" inputmode="decimal" placeholder="0.00" min="0" step="0.01" value="${db.rate>0?db.rate:""}">
+        </div>
+        <div class="hint">Se usa solo para mostrar los montos en bolívares al momento de cobrar. Los precios siempre se guardan en dólares.</div>
+      </div>
+      <button class="btn-primary" id="saveRate">Guardar tasa</button>
+    `);
+    $("#saveRate").addEventListener("click",()=>{
+      const v = parseFloat($("#rInp").value)||0;
+      db.rate = v>0 ? +v : 0;
+      save(); history.back(); renderHome(); if(currentClient) renderDetail();
+      toast(v>0?"Tasa actualizada":"Tasa borrada");
+    });
+  }
+
+  /* ---------------- Events ---------------- */
+  $("#addClientFab").addEventListener("click",()=>openClientSheet());
+  $("#rateChip").addEventListener("click",openRateSheet);
+  $("#summary").addEventListener("click",e=>{ if(db.rate<=0) openRateSheet(); });
+  $("#detailBack").addEventListener("click",()=>history.back());
+  $("#editClientBtn").addEventListener("click",()=>{ if(currentClient) openClientSheet(currentClient); });
+  $("#search").addEventListener("input",e=>{ searchTerm=e.target.value; renderList(); });
+
+  // Back button / gesture handling
+  window.addEventListener("popstate",()=>{
+    if(sheetOpen){ closeSheet(); return; }
+    if($("#detailView").classList.contains("open")){ closeDetail(); return; }
+  });
+
+  /* ---------------- Init ---------------- */
+  renderHome();
+
+  // First-run: gently prompt for rate
+  if(db.rate<=0 && db.clients.length===0){
+    // no auto-open; keep the summary hint visible
+  }
+  // (Sin service worker: es un archivo único; funciona igual sin conexión al abrirlo.)
+})();
+</script>
+</body>
+</html>
