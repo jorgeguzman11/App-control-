@@ -1,0 +1,16 @@
+# Configuración de despliegue en Netlify
+
+[build]
+  # Carpeta base del proyecto dentro del repositorio.
+  # Si publicas SOLO la carpeta mlgestor, deja "mlgestor".
+  # Si tu repo tiene el proyecto en la raíz, cambia base a "" (vacío).
+  base = "mlgestor"
+  command = "npm run build"
+  publish = "dist"
+
+# Para que React Router funcione al recargar cualquier ruta (SPA),
+# todas las rutas se redirigen al index.html.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
